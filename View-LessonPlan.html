@@ -1,0 +1,444 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIPS SCHOOL (Single Branch)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous">
+  <!-- FontAwesome -->
+   <script src="https://kit.fontawesome.com/8a4f8a69d2.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+     <link href="https://cdn.jsdelivr.net /npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/gh/Alishan551797/css-cdn-links@main/css/all.css" rel="stylesheet">
+</head>
+<style>
+input::placeholder,
+textarea::placeholder {
+    color: #000 !important;
+    opacity: 1;
+}
+select:disabled,
+select:disabled option {
+    color: #000 !important;
+    background-color: #f8f9fa !important;
+}
+</style>
+<body>
+
+  <!-- header -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="Dashboard.html" class="logo d-flex align-items-center">
+        <img src="assets/img/logo.png" alt="logo">
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div>
+    
+    <select class="pick-now">
+      <option value="">All Campuses</option>
+      <option value="">Lahore Campus</option>
+      <option value="">Faislabad Campus</option>
+    </select>
+
+  <nav class="header-nav ms-auto">
+  <ul class="d-flex align-items-center">
+    <li class="nav-item dropdown pe-3">
+      <!-- Toggle link -->
+      <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+        <i class="fa-regular fa-bell me-2"></i>
+        <img src="assets/img/User Avatar.png" alt="avatar" class="rounded-circle" style="width: 32px; height: 32px;">
+        <span class="d-none d-md-inline ps-2">Usama Aslam</span>
+        <i class="bi bi-chevron-down ps-1"></i>
+      </a>
+
+      <!-- Dropdown menu -->
+      <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+        <!-- Profile header in dropdown -->
+        <li class="dropdown-header text-center">
+          <img src="assets/img/User Avatar.png" alt="avatar" class="rounded-circle mb-2" style="width: 60px; height: 60px;">
+          <h6 class="mb-0">Usama Aslam</h6>
+        </li>
+        <li><hr class="dropdown-divider"></li>
+
+        <!-- Dropdown items -->
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-person"></i>
+            <span>My Profile</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-gear"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-question-circle"></i>
+            <span>Help</span>
+          </a>
+        </li>
+
+        <li><hr class="dropdown-divider"></li>
+
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+  </header> <!-- header ends -->
+
+  <!-- sidebar -->
+   <aside id="sidebar" class="sidebar">
+        <ul class="sidebar-nav" id="sidebar-nav">
+            <li class="nav-heading">Dashboard</li>
+            <li class="nav-item">
+                <a href="Dashboard.html" class="nav-link">
+                    <i class="bi bi-columns-gap"></i>
+                    <span>Overview</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Academic Management</li>
+            <li class="nav-item">
+                <a href="Class-and-section management.html" class="nav-link">
+                    <i class="fa-thin fa-chalkboard-user"></i>
+                    <span>Class & Section</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Assigned-Subjects.html" class="nav-link">
+                    <i class="fa-light fa-file-pen"></i>
+                    <span>Assign Subject</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Syllabus-Management.html" class="nav-link">
+                    <i class="fa-light fa-folder"></i>
+                    <span>Manage Syllabus</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Lesson-Plan.html" class="nav-link active">
+                    <i class="fa-regular fa-book-circle-arrow-up"></i>
+                    <span>Lesson Plan</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Acadmic-Calander.html" class="nav-link">
+                    <i class="fa-light fa-calendar"></i>
+                    <span>Academic Calendar</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Student Management</li>
+            <li class="nav-item">
+                <a href="New Adimission.html" class="nav-link">
+                    <i class="fa-regular fa-user-plus"></i>
+                    <span>New Admission</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Inquiries-List.html" class="nav-link">
+                    <i class="fa-light fa-message"></i>
+                    <span>Visitor Inquiry</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Directory.html" class="nav-link">
+                    <i class="fa-light fa-graduation-cap"></i>
+                    <span>Student Directory</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Leave-Request.html" class="nav-link">
+                    <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                    <span>Leave Request</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Students Card Generator.html" class="nav-link">
+                    <i class="fa-light fa-id-card"></i>
+                    <span>Student Cards</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Staff Management</li>
+            <li class="nav-item">
+                <a href="Add new staff.html" class="nav-link">
+                    <i class="fa-regular fa-user-plus"></i>
+                    <span>Add New Staff</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Teachers & Staff Profiles.html" class="nav-link">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Staff Directory</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Employee Leave Request.html" class="nav-link">
+                    <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                    <span>Leave Request</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Staff-Salaries.html" class="nav-link">
+                    <i class="fa-regular fa-credit-card"></i>
+                    <span>Staff Salaries</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Employee Loan Request.html" class="nav-link">
+                    <i class="fa-light fa-arrow-right-arrow-left"></i>
+                    <span>Loan Requests</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+                </a>
+            </li>
+
+            <!-- 
+            =======================
+            Fee Management
+            ======================= -->
+            <li class="nav-heading heading-margin">Fee Management</li>
+            <li class="nav-item">
+                <a href="Student-Fee.html" class="nav-link">
+                    <i class="fa-light fa-sack-dollar"></i>
+                    <span>Student Fees</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Defaulter List.html" class="nav-link">
+                    <i class="fa-regular fa-user-minus"></i>
+                    <span>Defaulter List</span>
+                </a>
+            </li>
+            <!-- 
+            =========================
+            Mark Attendence
+            ========================== -->
+          <li class="nav-heading heading-margin">Mark Attendance</li>
+            <li class="nav-item">
+                <a href="Student-Attendence.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+                    <span>Student Attendance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Attendence-Report.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+                    <span>Attendance Report</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Staff-Attendence.html" class="nav-link active">
+                    <i class="fa-light fa-user-check"></i>
+
+                    <span>Staff Attendance</span>
+                </a>
+            </li>
+            <!-- 
+            ========================
+            Examination
+            ======================== -->
+            <li class="nav-heading heading-margin">Examination</li>
+            <li class="nav-item">
+                <a href="Exam-Management.html" class="nav-link">
+                    <i class="fa-light fa-file-lines"></i>
+                    <span>Exams Schedule</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Q-A Sheet.html" class="nav-link">
+                    <i class="fa-light fa-file-medical"></i>
+                    <span>Q&A Sheets</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Result.html" class="nav-link">
+                    <i class="fa-light fa-file-pen"></i>
+                    <span>Result</span>
+                </a>
+            </li>
+            <li class="nav-item nav-margin">
+                <a href="Send Notification.html" class="nav-link">
+                    <i class="fa-light fa-bell"></i>
+                    <span>Notifications</span>
+                </a>
+            </li>
+             <li class="nav-item nav-margin">
+                <a href="Circulars & Announcement.html" class="nav-link">
+                    <i class="bi bi-megaphone"></i>
+                    <span>Circulars & Announcement</span>
+                </a>
+            </li>
+            <li class="nav-item add-space nav-margin">
+                <a href="Inventory.html" class="nav-link">
+                    <i class="fa-light fa-file-signature"></i>
+                    <span>Inventory</span>
+                </a>
+            </li>
+            <hr>
+            <button class="logg">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Log out</span>
+            </button>
+        </ul>
+    </aside> <!-- sidebar ends --><!-- sidebar ends -->
+
+  <!-- main -->
+  <main id="main">
+   
+   <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="branch-bar-pg">
+                    <div class="breadcrumb-wrapper">
+                        <!-- Breadcrumb -->
+                        <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                            <li class="breadcrumb-item active" aria-current="page">Class & Section
+                                        Managment</li>
+                            <li class="breadcrumb-item"><a href=""  class="breadcrumb-page-link">Add
+                                        New Class</a></li>
+                        </ol>
+                      </nav>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            <h4 class="text-success assig fw-bold m-0 text-start">View Lesson Plan</h4>
+                        </div>
+                        <div class="col-md-12">
+                            <h5 class="detail-heading">Class Detail</h5>
+                        </div>
+                    </div>
+                    <div class="row branch-detail-info">
+                        <div class="col-md-6 p-0">
+                            <div class="form-group">
+                                <label for="branchName" class="form-name pt-0">Class Class</label>
+                                <select class="form-control black form-in" id="branchName" disabled>
+                                    <option disabled selected>Grade 7</option>
+                                    <option value="math">Mathematics</option>
+                                    <option value="english">English</option>
+                                    <option value="science">Science</option>
+                                    <option value="urdu">Urdu</option>
+                                    <option value="islamiyat">Islamiyat</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6 pe-0">
+                            <div class="form-group">
+                                <label for="branchName" class="form-name pt-0">Subject</label>
+                                <select class="form-control black form-in" id="branchName" disabled>
+                                    <option disabled selected>Computer Science</option>
+                                    <option value="math">Mathematics</option>
+                                    <option value="english">English</option>
+                                    <option value="science">Science</option>
+                                    <option value="urdu">Urdu</option>
+                                    <option value="islamiyat">Islamiyat</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h5 class="detail-heading">Syllabus Detail</h5>
+                        </div>
+                    </div>
+                    <div class="row branch-detail-info">
+                        <div class="col-md-6 COL-12">
+                            <div class="form-group">
+                                <label for="branchName" class="form-name pt-0">Lesson ID</label>
+                                <input type="text" class="form-control black form-in" id="branchName"
+                                    placeholder="PIPS-LSN-001" disabled>
+                            </div>
+                        </div>
+                        <div class="col-md-6 COL-12">
+                            <div class="form-group">
+                                <label for="branchName" class="form-name pt-0">Lesson Title</label>
+                                <input type="text" class="form-control black form-in" id="branchName"
+                                    placeholder="Introduction to HTML,CSS and Javascript" disabled>
+                            </div>
+                        </div>
+                        <div class="col-md-12 p-0">
+                            <div class="form-group">
+                                <label for="exampleFormControlTextarea1"
+                                    class="form-label form-name">Description</label>
+                                <textarea class="form-control black  form-inside" id="exampleFormControlTextarea1"
+                                    rows="3"
+                                    placeholder="This lesson introduces students to the fundamentals of web development, covering basic concepts, tools, and the structure of web pages. It sets the foundation for understanding how websites are created and function on the internet." disabled></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6 p-0">
+                            <div class="date-input-container">
+                                <label for="branchName" class="form-name">Syllabus Completion Deadline</label>
+                                <input type="date" class="date-input black form-control form-in"
+                                    placeholder="Select date" disabled>
+                            </div>
+                        </div>
+                        <div class="col-md-6 pe-0">
+                            <label for="branchName" class="form-name">Upload Subject File</label>
+                           <div class="file-drop-area d-flex justify-content-between black">
+                                <span class="file-message">Browse a pdf file</span>
+                                <span class="choose-file-button">Browse files</span>
+                                <input type="file" class="file-input" id="pdfFileInput" multiple disabled>
+                            </div>
+
+                        </div>
+                    </div>
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <script src="./js/graph.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous">
+      </script>
+  </main> <!-- main ends -->
+
+ <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+ <script src="assets/js/script.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const fileInput = document.getElementById('pdfFileInput');
+        const fileMessage = fileInput.closest('.file-drop-area').querySelector('.file-message');
+
+        fileInput.addEventListener('change', function () {
+            const files = fileInput.files;
+            if (files.length === 0) {
+                fileMessage.textContent = 'Browse a pdf file';
+            } else if (files.length === 1) {
+                fileMessage.textContent = files[0].name;
+            } else {
+                fileMessage.textContent = `${files.length} files selected`;
+            }
+        });
+    });
+</script>
+
+</body>
+
+</html>

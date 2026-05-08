@@ -1,0 +1,950 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIPS SCHOOL (Single Branch)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous">
+  <!-- FontAwesome -->
+   <script src="https://kit.fontawesome.com/8a4f8a69d2.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+     <link href="https://cdn.jsdelivr.net /npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/gh/Alishan551797/css-cdn-links@main/css/all.css" rel="stylesheet">
+    <style>
+    /* Hover overlay for student cards */
+    .student-card-wrapper { position: relative; overflow: hidden; }
+    .student-card-wrapper .card-inner { transition: filter .18s ease; }
+    .student-card-wrapper .card-overlay { position: absolute; inset: 0; display:flex; align-items:center; justify-content:center; pointer-events:none; opacity:0; transition:opacity .18s ease, transform .18s ease; transform: scale(.95); }
+    .student-card-wrapper:hover .card-inner { filter: blur(4px);background: rgba(6, 8, 8, 0.20); }
+    .student-card-wrapper:hover .card-overlay { opacity:1; transform: scale(1); pointer-events:auto; }
+    .card-overlay .download-btn { background: transparent; color: #fff; width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; border: none; }
+    .card-overlay .download-btn:focus { outline: none; box-shadow: 0 0 0 3px rgba(0,123,255,0.25); }
+    </style>
+</head>
+
+<body>
+
+  <!-- header -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="Dashboard.html" class="logo d-flex align-items-center">
+        <img src="assets/img/logo.png" alt="logo">
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div>
+    
+    <select class="pick-now">
+      <option value="">All Campuses</option>
+      <option value="">Lahore Campus</option>
+      <option value="">Faislabad Campus</option>
+    </select>
+
+  <nav class="header-nav ms-auto">
+  <ul class="d-flex align-items-center">
+    <li class="nav-item dropdown pe-3">
+      <!-- Toggle link -->
+      <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+        <i class="fa-regular fa-bell me-2"></i>
+        <img src="assets/img/User Avatar.png" alt="avatar" class="rounded-circle" style="width: 32px; height: 32px;">
+        <span class="d-none d-md-inline ps-2">Usama Aslam</span>
+        <i class="bi bi-chevron-down ps-1"></i>
+      </a>
+
+      <!-- Dropdown menu -->
+      <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+        <!-- Profile header in dropdown -->
+        <li class="dropdown-header text-center">
+          <img src="assets/img/User Avatar.png" alt="avatar" class="rounded-circle mb-2" style="width: 60px; height: 60px;">
+          <h6 class="mb-0">Usama Aslam</h6>
+        </li>
+        <li><hr class="dropdown-divider"></li>
+
+        <!-- Dropdown items -->
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-person"></i>
+            <span>My Profile</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-gear"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-question-circle"></i>
+            <span>Help</span>
+          </a>
+        </li>
+
+        <li><hr class="dropdown-divider"></li>
+
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+  </header> <!-- header ends -->
+
+  <!-- sidebar -->
+    <aside id="sidebar" class="sidebar">
+        <ul class="sidebar-nav" id="sidebar-nav">
+            <li class="nav-heading">Dashboard</li>
+            <li class="nav-item">
+                <a href="Dashboard.html" class="nav-link">
+                    <i class="bi bi-columns-gap"></i>
+                    <span>Overview</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Academic Management</li>
+            <li class="nav-item">
+                <a href="Class-and-section management.html" class="nav-link">
+                    <i class="fa-thin fa-chalkboard-user"></i>
+                    <span>Class & Section</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Assigned-Subjects.html" class="nav-link">
+                    <i class="fa-light fa-file-pen"></i>
+                    <span>Assign Subject</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Syllabus-Management.html" class="nav-link">
+                    <i class="fa-light fa-folder"></i>
+                    <span>Manage Syllabus</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Lesson-Plan.html" class="nav-link">
+                    <i class="fa-regular fa-book-circle-arrow-up"></i>
+                    <span>Lesson Plan</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Acadmic-Calander.html" class="nav-link">
+                    <i class="fa-light fa-calendar"></i>
+                    <span>Academic Calendar</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Student Management</li>
+            <li class="nav-item">
+                <a href="New Adimission.html" class="nav-link">
+                    <i class="fa-regular fa-user-plus"></i>
+                    <span>New Admission</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Inquiries-List.html" class="nav-link">
+                    <i class="fa-light fa-message"></i>
+                    <span>Visitor Inquiry</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Directory.html" class="nav-link">
+                    <i class="fa-light fa-graduation-cap"></i>
+                    <span>Student Directory</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Leave-Request.html" class="nav-link">
+                    <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                    <span>Leave Request</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Students Card Generator.html" class="nav-link active">
+                    <i class="fa-light fa-id-card"></i>
+                    <span>Student Cards</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Staff Management</li>
+            <li class="nav-item">
+                <a href="Add new staff.html" class="nav-link">
+                    <i class="fa-regular fa-user-plus"></i>
+                    <span>Add New Staff</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Teachers & Staff Profiles.html" class="nav-link">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Staff Directory</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Employee Leave Request.html" class="nav-link">
+                    <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                    <span>Leave Request</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Staff-Salaries.html" class="nav-link">
+                    <i class="fa-regular fa-credit-card"></i>
+                    <span>Staff Salaries</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Employee Loan Request.html" class="nav-link">
+                    <i class="fa-light fa-arrow-right-arrow-left"></i>
+                    <span>Loan Requests</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+                </a>
+            </li>
+
+            <!-- 
+            =======================
+            Fee Management
+            ======================= -->
+            <li class="nav-heading heading-margin">Fee Management</li>
+            <li class="nav-item">
+                <a href="Student-Fee.html" class="nav-link">
+                    <i class="fa-light fa-sack-dollar"></i>
+                    <span>Student Fees</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Defaulter List.html" class="nav-link">
+                    <i class="fa-regular fa-user-minus"></i>
+                    <span>Defaulter List</span>
+                </a>
+            </li>
+            <!-- 
+            =========================
+            Mark Attendence
+            ========================== -->
+          <li class="nav-heading heading-margin">Mark Attendance</li>
+            <li class="nav-item">
+                <a href="Student-Attendence.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+                    <span>Student Attendance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Attendence-Report.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+                    <span>Attendance Report</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Staff-Attendence.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+
+                    <span>Staff Attendance</span>
+                </a>
+            </li>
+            <!-- 
+            ========================
+            Examination
+            ======================== -->
+            <li class="nav-heading heading-margin">Examination</li>
+            <li class="nav-item">
+                <a href="Exam-Management.html" class="nav-link">
+                    <i class="fa-light fa-file-lines"></i>
+                    <span>Exams Schedule</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Q-A Sheet.html" class="nav-link">
+                    <i class="fa-light fa-file-medical"></i>
+                    <span>Q&A Sheets</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Result.html" class="nav-link">
+                    <i class="fa-light fa-file-pen"></i>
+                    <span>Result</span>
+                </a>
+            </li>
+            <li class="nav-item nav-margin">
+                <a href="Send Notification.html" class="nav-link">
+                    <i class="fa-light fa-bell"></i>
+                    <span>Notifications</span>
+                </a>
+            </li>
+             <li class="nav-item nav-margin">
+                <a href="Circulars & Announcement.html" class="nav-link">
+                    <i class="bi bi-megaphone"></i>
+                    <span>Circulars & Announcement</span>
+                </a>
+            </li>
+            <li class="nav-item add-space nav-margin">
+                <a href="Inventory.html" class="nav-link">
+                    <i class="fa-light fa-file-signature"></i>
+                    <span>Inventory</span>
+                </a>
+            </li>
+            <hr>
+            <button class="logg">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Log out</span>
+            </button>
+        </ul>
+    </aside> <!-- sidebar ends --> <!-- sidebar ends -->
+
+  <!-- main -->
+  <main id="main">
+        <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                    <div class="breadcrumb-wrapper">
+                        <!-- Breadcrumb --> 
+                        <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                            <li class="breadcrumb-item"><a href=""  class="breadcrumb-page-link">Students Cards</a></li>
+                        </ol>
+                      </nav>
+                    </div>
+                    <!-- Heading and Search -->
+                    <div class="row align-items-end">
+                        <div class="col-12 col-md-12">
+                            <h4 class=" assig fw-bold m-0">Students Card Generator</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="container custom-top-1 all-padding-container">
+                    <div class="row">
+                        <div class="col-12">
+                            <h3 class="new-css">Student Information</h3>
+                        </div>
+                    </div>
+                    <div class="row bg-white rounded-3 custom-top all-padding">
+                        <div class="col-md-6 col-lg-3 col-12">
+                            <label for="inputEmail4" class="form-label lable-setting">Academic Year</label>
+                            <input type="text" placeholder="Class Id" class="form-control no-border-select-input"
+                                id="inputEmail4">
+                        </div>
+                        <div class="col-md-6 col-lg-3 col-12">
+                            <label for="inputEmail4" class="form-label lable-setting">Class</label>
+                            <input type="text" placeholder="Grade 4" class="form-control no-border-select-input"
+                                id="inputEmail4">
+                        </div>
+                        <div class="col-md-6  col-lg-3 col-12">
+                            <label for="classSelect" class="form-label lable-setting">Section</label>
+                            <select id="classSelect"
+                                class="selectpicker option-color-1 form-select no-border-select-input no-border-select"
+                                data-live-search="true" title="-- A --">
+                                <option value="nursery">--A--</option>
+                                <option value="prep">Prep</option>
+                                <option value="class1">Class 1</option>
+                                <option value="class2">Class 2</option>
+                                <option value="class3">Class 3</option>
+                                <option value="class4">Class 4</option>
+                                <option value="class5">Class 5</option>
+                                <option value="class6">Class 6</option>
+                                <option value="class7">Class 7</option>
+                                <option value="class8">Class 8</option>
+                                <option value="class9">Class 9</option>
+                                <option value="class10">Class 10</option>
+                                <option value="class11">Class 11</option>
+                                <option value="class12">Class 12</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3 custom-top button-padding col-12">
+                            <button
+                                class="btn btn-1 inner-padding custom-search-btn-2 w-100 d-flex align-items-center justify-content-center">
+                                <span class="subject-style">Generate Preview</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- 
+                ===================
+                ===================
+                buttons
+                ===================
+                =================== -->
+                <div class="container-fluid custom-top-1 custom-vertical-padding">
+                    <div class="row g-3">
+                        <div class="col-md-6 col-width rounded-4 col-lg-3">
+                            <div class="bg-white rounded-4 w-100">
+                                <div class="backgroun-img d-flex justify-content-center">
+                                    <img src="./assets/img/Mask group.png" class="img-size custom-top text-white">
+                                </div>
+                                <div class="d-flex  justify-content-center">
+                                    <div class="user-size"></div>
+                                </div>
+                                <div>
+                                    <h3 class="card-heading text-center">Ali Khan</h3>
+                                    <h4 class="card-heading-2 text-center">Student</h4>
+                                </div>
+
+                                 <div id="component" class="container-fluid top-padding my-components">
+                                    <div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Student Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Bilawal
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Father Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Maqsood ul
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Class</span></div>
+                                            <div><span class="value-text value-padding"><span
+                                                        class="colon-padding">:</span>Grade 4</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Section</span></div>
+                                            <div><span class="value-text value-padding-3"><span
+                                                        class="colon-padding">:</span>A</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Address</span></div>
+                                            <div><span class="value-text value-padding-2"><span
+                                                        class="colon-padding">:</span>123@ST Road LHR</span></div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="d-flex custom-top justify-content-center">
+                                        <div class="bar-code">
+                                            <img src="./assets/img/barcode.png" class="img-fluid">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="footer-img custom-top-1">
+
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-width rounded-4 col-lg-3">
+                            <div class="bg-white rounded-4 w-100">
+                                <div class="backgroun-img d-flex justify-content-center">
+                                    <img src="./assets/img/Mask group.png" class="img-size custom-top text-white">
+                                </div>
+                                <div class="d-flex  justify-content-center">
+                                    <div class="user-size"></div>
+                                </div>
+                                <div>
+                                    <h3 class="card-heading text-center">Ali Khan</h3>
+                                    <h4 class="card-heading-2 text-center">Student</h4>
+                                </div>
+
+                                <div id="component" class="container-fluid top-padding my-components">
+                                    <div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Student Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Bilawal
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Father Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Maqsood ul
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Class</span></div>
+                                            <div><span class="value-text value-padding"><span
+                                                        class="colon-padding">:</span>Grade 4</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Section</span></div>
+                                            <div><span class="value-text value-padding-3"><span
+                                                        class="colon-padding">:</span>A</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Address</span></div>
+                                            <div><span class="value-text value-padding-2"><span
+                                                        class="colon-padding">:</span>123@ST Road LHR</span></div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="d-flex custom-top justify-content-center">
+                                        <div class="bar-code">
+                                             <img src="./assets/img/barcode.png" class="img-fluid">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="footer-img custom-top-1">
+
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-width rounded-4 col-lg-3">
+                            <div class="bg-white rounded-4 w-100">
+                                <div class="backgroun-img d-flex justify-content-center">
+                                    <img src="./assets/img/Mask group.png" class="img-size custom-top text-white">
+                                </div>
+                                <div class="d-flex  justify-content-center">
+                                    <div class="user-size"></div>
+                                </div>
+                                <div>
+                                    <h3 class="card-heading text-center">Ali Khan</h3>
+                                    <h4 class="card-heading-2 text-center">Student</h4>
+                                </div>
+
+                                 <div id="component" class="container-fluid top-padding my-components">
+                                    <div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Student Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Bilawal
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Father Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Maqsood ul
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Class</span></div>
+                                            <div><span class="value-text value-padding"><span
+                                                        class="colon-padding">:</span>Grade 4</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Section</span></div>
+                                            <div><span class="value-text value-padding-3"><span
+                                                        class="colon-padding">:</span>A</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Address</span></div>
+                                            <div><span class="value-text value-padding-2"><span
+                                                        class="colon-padding">:</span>123@ST Road LHR</span></div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="d-flex custom-top justify-content-center">
+                                        <div class="bar-code">
+                                             <img src="./assets/img/barcode.png" class="img-fluid">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="footer-img custom-top-1">
+
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-width rounded-4 col-lg-3">
+                            <div class="bg-white rounded-4 w-100">
+                                <div class="backgroun-img d-flex justify-content-center">
+                                    <img src="./assets/img/Mask group.png" class="img-size custom-top text-white">
+                                </div>
+                                <div class="d-flex  justify-content-center">
+                                    <div class="user-size"></div>
+                                </div>
+                                <div>
+                                    <h3 class="card-heading text-center">Ali Khan</h3>
+                                    <h4 class="card-heading-2 text-center">Student</h4>
+                                </div>
+
+                                 <div id="component" class="container-fluid top-padding my-components">
+                                    <div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Student Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Bilawal
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Father Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Maqsood ul
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Class</span></div>
+                                            <div><span class="value-text value-padding"><span
+                                                        class="colon-padding">:</span>Grade 4</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Section</span></div>
+                                            <div><span class="value-text value-padding-3"><span
+                                                        class="colon-padding">:</span>A</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Address</span></div>
+                                            <div><span class="value-text value-padding-2"><span
+                                                        class="colon-padding">:</span>123@ST Road LHR</span></div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="d-flex custom-top justify-content-center">
+                                        <div class="bar-code">
+                                            <img src="./assets/img/barcode.png" class="img-fluid">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="footer-img custom-top-1">
+
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-width rounded-4 col-lg-3">
+                            <div class="bg-white rounded-4 w-100">
+                                <div class="backgroun-img d-flex justify-content-center">
+                                    <img src="./assets/img/Mask group.png" class="img-size custom-top">
+                                </div>
+                                <div class="d-flex  justify-content-center">
+                                    <div class="user-size"></div>
+                                </div>
+                                <div>
+                                    <h3 class="card-heading text-center">Ali Khan</h3>
+                                    <h4 class="card-heading-2 text-center">Student</h4>
+                                </div>
+
+                                 <div id="component" class="container-fluid top-padding my-components">
+                                    <div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Student Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Bilawal
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Father Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Maqsood ul
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Class</span></div>
+                                            <div><span class="value-text value-padding"><span
+                                                        class="colon-padding">:</span>Grade 4</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Section</span></div>
+                                            <div><span class="value-text value-padding-3"><span
+                                                        class="colon-padding">:</span>A</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Address</span></div>
+                                            <div><span class="value-text value-padding-2"><span
+                                                        class="colon-padding">:</span>123@ST Road LHR</span></div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="d-flex custom-top justify-content-center">
+                                        <div class="bar-code">
+                                             <img src="./assets/img/barcode.png" class="img-fluid">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="footer-img custom-top-1">
+
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-width rounded-4 col-lg-3">
+                            <div class="bg-white rounded-4 w-100">
+                                <div class="backgroun-img d-flex justify-content-center">
+                                    <img src="./assets/img/Mask group.png" class="img-size custom-top text-white">
+                                </div>
+                                <div class="d-flex  justify-content-center">
+                                    <div class="user-size"></div>
+                                </div>
+                                <div>
+                                    <h3 class="card-heading text-center">Ali Khan</h3>
+                                    <h4 class="card-heading-2 text-center">Student</h4>
+                                </div>
+
+                                 <div id="component" class="container-fluid top-padding my-components">
+                                    <div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Student Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Bilawal
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Father Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Maqsood ul
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Class</span></div>
+                                            <div><span class="value-text value-padding"><span
+                                                        class="colon-padding">:</span>Grade 4</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Section</span></div>
+                                            <div><span class="value-text value-padding-3"><span
+                                                        class="colon-padding">:</span>A</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Address</span></div>
+                                            <div><span class="value-text value-padding-2"><span
+                                                        class="colon-padding">:</span>123@ST Road LHR</span></div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="d-flex custom-top justify-content-center">
+                                        <div class="bar-code">
+                                             <img src="./assets/img/barcode.png" class="img-fluid">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="footer-img custom-top-1">
+
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-width rounded-4 col-lg-3">
+                            <div class="bg-white rounded-4 w-100">
+                                <div class="backgroun-img d-flex justify-content-center">
+                                    <img src="./assets/img/Mask group.png" class="img-size custom-top text-white">
+                                </div>
+                                <div class="d-flex  justify-content-center">
+                                    <div class="user-size"></div>
+                                </div>
+                                <div>
+                                    <h3 class="card-heading text-center">Ali Khan</h3>
+                                    <h4 class="card-heading-2 text-center">Student</h4>
+                                </div>
+
+                                 <div id="component" class="container-fluid top-padding my-components">
+                                    <div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Student Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Bilawal
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Father Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Maqsood ul
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Class</span></div>
+                                            <div><span class="value-text value-padding"><span
+                                                        class="colon-padding">:</span>Grade 4</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Section</span></div>
+                                            <div><span class="value-text value-padding-3"><span
+                                                        class="colon-padding">:</span>A</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Address</span></div>
+                                            <div><span class="value-text value-padding-2"><span
+                                                        class="colon-padding">:</span>123@ST Road LHR</span></div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="d-flex custom-top justify-content-center">
+                                        <div class="bar-code">
+                                             <img src="./assets/img/barcode.png" class="img-fluid">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="footer-img custom-top-1">
+
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-width rounded-4 col-lg-3">
+                            <div class="bg-white rounded-4 w-100">
+                                <div class="backgroun-img d-flex justify-content-center">
+                                    <img src="./assets/img/Mask group.png" class="img-size custom-top text-white">
+                                </div>
+                                <div class="d-flex  justify-content-center">
+                                    <div class="user-size"></div>
+                                </div>
+                                <div>
+                                    <h3 class="card-heading text-center">Ali Khan</h3>
+                                    <h4 class="card-heading-2 text-center">Student</h4>
+                                </div>
+
+                                 <div id="component" class="container-fluid top-padding my-components">
+                                    <div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Student Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Bilawal
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Father Name</span></div>
+                                            <div><span class="value-text"><span class="colon-padding">:</span>Maqsood ul
+                                                    Hassan</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Class</span></div>
+                                            <div><span class="value-text value-padding"><span
+                                                        class="colon-padding">:</span>Grade 4</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Section</span></div>
+                                            <div><span class="value-text value-padding-3"><span
+                                                        class="colon-padding">:</span>A</span></div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <div><span class="label-text">Address</span></div>
+                                            <div><span class="value-text value-padding-2"><span
+                                                        class="colon-padding">:</span>123@ST Road LHR</span></div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="d-flex custom-top justify-content-center">
+                                        <div class="bar-code">
+                                             <img src="./assets/img/barcode.png" class="img-fluid">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="footer-img custom-top-1">
+
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="container-fluid custom-top-1 custom-vertical-padding">
+                    <div class="row">
+                        <div class="col-md-12 col-12 d-flex justify-content-end">
+
+                            <button type="button" class="btn parrot text-white size-padding">Print All</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <script src="./js/graph.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous">
+      </script>
+  </main> <!-- main ends -->
+
+ <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+ <script src="assets/js/script.js"></script>
+<script>
+// Wrap cards and add hover overlay with download icon (non-functional)
+(function(){
+    // select each card column
+    const cols = document.querySelectorAll('.col-md-6.col-width');
+    cols.forEach(col => {
+        const card = col.querySelector('.bg-white');
+        if(!card) return;
+        if(card.dataset.hasOverlay) return; // already processed
+        // create wrapper inside the card
+        const wrapper = document.createElement('div');
+        wrapper.className = 'student-card-wrapper';
+        const inner = document.createElement('div');
+        inner.className = 'card-inner';
+        // move existing children into inner
+        while(card.firstChild){ inner.appendChild(card.firstChild); }
+        // append inner to wrapper and wrapper to card
+        wrapper.appendChild(inner);
+        card.appendChild(wrapper);
+        // create overlay
+        const overlay = document.createElement('div');
+        overlay.className = 'card-overlay';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'download-btn';
+        btn.innerHTML = '<i class="bi bi-download"></i>'; // download icon
+        // make sure click does nothing (non-functional requested)
+        btn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); });
+        overlay.appendChild(btn);
+        wrapper.appendChild(overlay);
+        card.dataset.hasOverlay = '1';
+    });
+})();
+</script>
+</body>
+
+</html>
+
+
+

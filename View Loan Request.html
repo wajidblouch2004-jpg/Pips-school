@@ -1,0 +1,470 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIPS SCHOOL (Single Branch)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous">
+  <!-- FontAwesome -->
+   <script src="https://kit.fontawesome.com/8a4f8a69d2.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+     <link href="https://cdn.jsdelivr.net /npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/gh/Alishan551797/css-cdn-links@main/css/all.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- header -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="Dashboard.html" class="logo d-flex align-items-center">
+        <img src="assets/img/logo.png" alt="logo">
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div>
+    
+    <select class="pick-now">
+      <option value="">All Campuses</option>
+      <option value="">Lahore Campus</option>
+      <option value="">Faislabad Campus</option>
+    </select>
+
+  <nav class="header-nav ms-auto">
+  <ul class="d-flex align-items-center">
+    <li class="nav-item dropdown pe-3">
+      <!-- Toggle link -->
+      <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+        <i class="fa-regular fa-bell me-2"></i>
+        <img src="assets/img/User Avatar.png" alt="avatar" class="rounded-circle" style="width: 32px; height: 32px;">
+        <span class="d-none d-md-inline ps-2">Usama Aslam</span>
+        <i class="bi bi-chevron-down ps-1"></i>
+      </a>
+
+      <!-- Dropdown menu -->
+      <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+        <!-- Profile header in dropdown -->
+        <li class="dropdown-header text-center">
+          <img src="assets/img/User Avatar.png" alt="avatar" class="rounded-circle mb-2" style="width: 60px; height: 60px;">
+          <h6 class="mb-0">Usama Aslam</h6>
+        </li>
+        <li><hr class="dropdown-divider"></li>
+
+        <!-- Dropdown items -->
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-person"></i>
+            <span>My Profile</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-gear"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-question-circle"></i>
+            <span>Help</span>
+          </a>
+        </li>
+
+        <li><hr class="dropdown-divider"></li>
+
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+  </header> <!-- header ends -->
+
+  <!-- sidebar -->
+   <aside id="sidebar" class="sidebar">
+        <ul class="sidebar-nav" id="sidebar-nav">
+            <li class="nav-heading">Dashboard</li>
+            <li class="nav-item">
+                <a href="Dashboard.html" class="nav-link">
+                    <i class="bi bi-columns-gap"></i>
+                    <span>Overview</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Academic Management</li>
+            <li class="nav-item">
+                <a href="Class-and-section management.html" class="nav-link">
+                    <i class="fa-thin fa-chalkboard-user"></i>
+                    <span>Class & Section</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Assigned-Subjects.html" class="nav-link">
+                    <i class="fa-light fa-file-pen"></i>
+                    <span>Assign Subject</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Syllabus-Management.html" class="nav-link">
+                    <i class="fa-light fa-folder"></i>
+                    <span>Manage Syllabus</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Lesson-Plan.html" class="nav-link">
+                    <i class="fa-regular fa-book-circle-arrow-up"></i>
+                    <span>Lesson Plan</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Acadmic-Calander.html" class="nav-link">
+                    <i class="fa-light fa-calendar"></i>
+                    <span>Academic Calendar</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Student Management</li>
+            <li class="nav-item">
+                <a href="New Adimission.html" class="nav-link">
+                    <i class="fa-regular fa-user-plus"></i>
+                    <span>New Admission</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Inquiries-List.html" class="nav-link">
+                    <i class="fa-light fa-message"></i>
+                    <span>Visitor Inquiry</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Directory.html" class="nav-link">
+                    <i class="fa-light fa-graduation-cap"></i>
+                    <span>Student Directory</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Leave-Request.html" class="nav-link">
+                    <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                    <span>Leave Request</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Students Card Generator.html" class="nav-link">
+                    <i class="fa-light fa-id-card"></i>
+                    <span>Student Cards</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Staff Management</li>
+            <li class="nav-item">
+                <a href="Add new staff.html" class="nav-link">
+                    <i class="fa-regular fa-user-plus"></i>
+                    <span>Add New Staff</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Teachers & Staff Profiles.html" class="nav-link">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Staff Directory</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Employee Leave Request.html" class="nav-link">
+                    <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                    <span>Leave Request</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Staff-Salaries.html" class="nav-link">
+                    <i class="fa-regular fa-credit-card"></i>
+                    <span>Staff Salaries</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Employee Loan Request.html" class="nav-link active">
+                    <i class="fa-light fa-arrow-right-arrow-left"></i>
+                    <span>Loan Requests</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+                </a>
+            </li>
+
+            <!-- 
+            =======================
+            Fee Management
+            ======================= -->
+            <li class="nav-heading heading-margin">Fee Management</li>
+            <li class="nav-item">
+                <a href="Student-Fee.html" class="nav-link">
+                    <i class="fa-light fa-sack-dollar"></i>
+                    <span>Student Fees</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Defaulter List.html" class="nav-link">
+                    <i class="fa-regular fa-user-minus"></i>
+                    <span>Defaulter List</span>
+                </a>
+            </li>
+            <!-- 
+            =========================
+            Mark Attendence
+            ========================== -->
+          <li class="nav-heading heading-margin">Mark Attendance</li>
+            <li class="nav-item">
+                <a href="Student-Attendence.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+                    <span>Student Attendance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Attendence-Report.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+                    <span>Attendance Report</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Staff-Attendence.html" class="nav-link active">
+                    <i class="fa-light fa-user-check"></i>
+
+                    <span>Staff Attendance</span>
+                </a>
+            </li>
+            <!-- 
+            ========================
+            Examination
+            ======================== -->
+            <li class="nav-heading heading-margin">Examination</li>
+            <li class="nav-item">
+                <a href="Exam-Management.html" class="nav-link">
+                    <i class="fa-light fa-file-lines"></i>
+                    <span>Exams Schedule</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Q-A Sheet.html" class="nav-link">
+                    <i class="fa-light fa-file-medical"></i>
+                    <span>Q&A Sheets</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Result.html" class="nav-link">
+                    <i class="fa-light fa-file-pen"></i>
+                    <span>Result</span>
+                </a>
+            </li>
+            <li class="nav-item nav-margin">
+                <a href="Send Notification.html" class="nav-link">
+                    <i class="fa-light fa-bell"></i>
+                    <span>Notifications</span>
+                </a>
+            </li>
+             <li class="nav-item nav-margin">
+                <a href="Circulars & Announcement.html" class="nav-link">
+                    <i class="bi bi-megaphone"></i>
+                    <span>Circulars & Announcement</span>
+                </a>
+            </li>
+            <li class="nav-item add-space nav-margin">
+                <a href="Inventory.html" class="nav-link">
+                    <i class="fa-light fa-file-signature"></i>
+                    <span>Inventory</span>
+                </a>
+            </li>
+            <hr>
+            <button class="logg">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Log out</span>
+            </button>
+        </ul>
+    </aside> <!-- sidebar ends --> <!-- sidebar ends -->
+
+  <!-- main -->
+  <main id="main">
+        <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                    <div class="breadcrumb-wrapper">
+                        <!-- Breadcrumb -->
+                        <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                            <li class="breadcrumb-item active" aria-current="page">Employee Loan Request</li>
+                            <li class="breadcrumb-item"><a href=""  class="breadcrumb-page-link">View
+                                        Loan Request</a></li>
+                        </ol>
+                      </nav>
+                    </div>
+                    <!-- Heading and Search -->
+                    <div class="row align-items-end">
+                        <div class="col-12 col-md-12">
+                            <h4 class=" assig fw-bold m-0">View Loan Request</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="container custom-top-1 all-padding-container">
+                    <div class="row">
+                        <div class="col-12">
+                            <h3 class="new-css">Employee Details</h3>
+                        </div>
+                    </div>
+                    <div class="row bg-white rounded-3 custom-top all-padding">
+                        <div class="col-md-6 col-lg-3 col-12">
+                            <label for="inputEmail4" class="form-label lable-setting">Employee Id</label>
+                            <input type="text" placeholder="PIPS-ST-001" value="PIPS-ST-001"
+                                class="form-control black no-border-select-input" id="inputEmail4" disabled>
+                        </div>
+                        <div class="col-md-6 col-lg-3 col-12">
+                            <label for="inputEmail4" class="form-label lable-setting">Employee Name</label>
+                            <input type="text" placeholder="Eric Morgan" value="Eric Morgan"
+                                class="form-control black no-border-select-input" id="inputEmail4" disabled>
+                        </div>
+                        <div class="col-md-6 col-lg-3 col-12">
+                            <label for="inputEmail4" class="form-label lable-setting">Department</label>
+                            <input type="text" placeholder="Finance" value="Finance" class="form-control black no-border-select-input"
+                                id="inputEmail4" disabled>
+                        </div>
+                        <div class="col-md-6 col-lg-3 col-12">
+                            <label for="inputEmail4" class="form-label lable-setting">Role</label>
+                            <input type="text" placeholder="Teacher" value="Teacher" class="form-control black no-border-select-input"
+                                id="inputEmail4" disabled>
+                        </div>
+                        <div class="col-md-6 custom-top col-lg-6 col-12">
+                            <label for="inputEmail4" class="form-label lable-setting">Basic Salary</label>
+                            <input type="text" placeholder="PKR 16,200" value="PKR 16,200"
+                                class="form-control black no-border-select-input" id="inputEmail4" disabled>
+                        </div>
+                        <div class="col-md-6 col-lg-6 custom-top col-12">
+                            <label for="inputEmail4" class="form-label lable-setting">Account No. / IBAN</label>
+                            <input type="text" placeholder="PK36ABL1234567890123456789" value="PK36ABL1234567890123456789"
+                                class="form-control black no-border-select-input" id="inputEmail4" disabled>
+                        </div>
+
+
+                    </div>
+                </div>
+                <!-- 
+                ===================
+                ===================
+                New section
+                ===================
+                =================== -->
+                <div class="container custom-top-1 all-padding-container">
+                    <div class="row">
+                        <div class="col-12">
+                            <h3 class="new-css">Loan Request</h3>
+                        </div>
+                    </div>
+                    <div class="row bg-white rounded-3 custom-top all-padding">
+                        <div class="col-md-6 col-lg-4 col-12">
+                            <label for="inputEmail4" class="form-label lable-setting">Loan Type</label>
+                            <input type="text" placeholder="Medical lOAN" value="Medical lOAN"
+                                class="form-control black no-border-select-input" id="inputEmail4" disabled>
+                        </div>
+                        <div class="col-md-6 col-lg-4 col-12">
+                            <label for="inputEmail4" class="form-label lable-setting">Loan Amount</label>
+                            <input type="text" placeholder="PKR 16,200" value="PKR 16,200"
+                                class="form-control black no-border-select-input" id="inputEmail4" disabled>
+                        </div>
+                        <div class="col-md-6 col-lg-4 col-12">
+                            <label for="inputEmail4" class="form-label lable-setting">Return Method</label>
+                            <input type="text" placeholder="Percentage" value="Percentage"
+                                class="form-control black no-border-select-input" id="inputEmail4" disabled>
+                        </div>
+                        <div class="col-md-12 col-lg-12 custom-top   col-12">
+                            <label for="inputEmail4" class="form-label lable-setting">Subject</label>
+                            <input type="text" placeholder="Loan Request for Medical Expenses" value="Loan Request for Medical Expenses"
+                                class="form-control black no-border-select-input" id="inputEmail4" disabled>
+                        </div>
+                        <div class=" custom-top-1">
+                            <label for="exampleFormControlTextarea1" class="form-label lable-setting">Request</label>
+                            <textarea class="form-control black textarea-border"
+                                placeholder="I hope this message finds you well. I am writing to formally request a loan of [amount] to address a [brief reason, e.g., personal/emergency/medical/educational] need. I assure you that the requested amount will be used responsibly, and I am willing to follow all terms regarding repayment and documentation."
+                                id="exampleFormControlTextarea1" rows="3" disabled></textarea>
+                        </div>
+
+
+                    </div>
+                </div>
+                <!-- 
+                =================
+                =================
+                next-section
+                =================
+                ================= -->
+                <div class="container custom-top-1 all-padding-container">
+                    <div class="row">
+                        <div class="col-12">
+                            <h3 class="new-css">Manager Note</h3>
+                        </div>
+                    </div>
+                    <div class="row bg-white rounded-3 custom-top all-padding">
+                        <div class="">
+                            <label for="exampleFormControlTextarea1" class="form-label lable-setting">Manager
+                                Note</label>
+                            <textarea class="form-control  text-area-border textarea-border"
+                                placeholder="HR Manager need to write why he reject or approve the leave......"
+                                id="exampleFormControlTextarea1" rows="3" disabled></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 
+                ===================
+                ===================
+                buttons
+                ===================
+                =================== -->
+                <div class="container-fluid custom-top-1 custom-vertical-padding">
+                    <div class="row">
+                        <div class="col-md-12 col-12 d-flex justify-content-end">
+                            <a href="#"> <button type="button" class="btn text-dark cancell me-2">Cancel</button></a>
+                            <span class="button-spacing"></span>
+                            <a href="#"> <button type="button"
+                                    class="btn left-padding bg-danger text-white me-2">Reject</button>
+                            </a>
+                            <span class="button-spacing"></span>
+                            <a href="#"> <button type="button" class="btn parrot text-white">Approve</button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <script src="./js/graph.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous">
+      </script>
+  </main> <!-- main ends -->
+
+ <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+ <script src="assets/js/script.js"></script>
+</body>
+
+</html>
+
+
+

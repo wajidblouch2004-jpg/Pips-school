@@ -1,0 +1,968 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIPS SCHOOL (Single Branch)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+        integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous">
+    <!-- FontAwesome -->
+    <script src="https://kit.fontawesome.com/8a4f8a69d2.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdn.jsdelivr.net /npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/gh/Alishan551797/css-cdn-links@main/css/all.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- header -->
+    <header id="header" class="header fixed-top d-flex align-items-center">
+
+        <div class="d-flex align-items-center justify-content-between">
+            <a href="Dashboard.html" class="logo d-flex align-items-center">
+                <img src="assets/img/logo.png" alt="logo">
+            </a>
+            <i class="bi bi-list toggle-sidebar-btn"></i>
+        </div>
+
+        <select class="pick-now">
+            <option value="">All Campuses</option>
+            <option value="">Lahore Campus</option>
+            <option value="">Faislabad Campus</option>
+        </select>
+
+        <nav class="header-nav ms-auto">
+            <ul class="d-flex align-items-center">
+                <li class="nav-item dropdown pe-3">
+                    <!-- Toggle link -->
+                    <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+                        <i class="fa-regular fa-bell me-2"></i>
+                        <img src="assets/img/User Avatar.png" alt="avatar" class="rounded-circle"
+                            style="width: 32px; height: 32px;">
+                        <span class="d-none d-md-inline ps-2">Usama Aslam</span>
+                        <i class="bi bi-chevron-down ps-1"></i>
+                    </a>
+
+                    <!-- Dropdown menu -->
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+                        <!-- Profile header in dropdown -->
+                        <li class="dropdown-header text-center">
+                            <img src="assets/img/User Avatar.png" alt="avatar" class="rounded-circle mb-2"
+                                style="width: 60px; height: 60px;">
+                            <h6 class="mb-0">Usama Aslam</h6>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <!-- Dropdown items -->
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="#">
+                                <i class="bi bi-person"></i>
+                                <span>My Profile</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="#">
+                                <i class="bi bi-gear"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="#">
+                                <i class="bi bi-question-circle"></i>
+                                <span>Help</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="#">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+    </header> <!-- header ends -->
+
+    <!-- sidebar -->
+    <aside id="sidebar" class="sidebar">
+        <ul class="sidebar-nav" id="sidebar-nav">
+            <li class="nav-heading">Dashboard</li>
+            <li class="nav-item">
+                <a href="Dashboard.html" class="nav-link">
+                    <i class="bi bi-columns-gap"></i>
+                    <span>Overview</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Academic Management</li>
+            <li class="nav-item">
+                <a href="Class-and-section management.html" class="nav-link active">
+                    <i class="fa-thin fa-chalkboard-user"></i>
+                    <span>Class & Section</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Assigned-Subjects.html" class="nav-link">
+                    <i class="fa-light fa-file-pen"></i>
+                    <span>Assign Subject</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Syllabus-Management.html" class="nav-link">
+                    <i class="fa-light fa-folder"></i>
+                    <span>Manage Syllabus</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Lesson-Plan.html" class="nav-link">
+                    <i class="fa-regular fa-book-circle-arrow-up"></i>
+                    <span>Lesson Plan</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Acadmic-Calander.html" class="nav-link">
+                    <i class="fa-light fa-calendar"></i>
+                    <span>Academic Calendar</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Student Management</li>
+            <li class="nav-item">
+                <a href="New Adimission.html" class="nav-link">
+                    <i class="fa-regular fa-user-plus"></i>
+                    <span>New Admission</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Inquiries-List.html" class="nav-link">
+                    <i class="fa-light fa-message"></i>
+                    <span>Visitor Inquiry</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Directory.html" class="nav-link">
+                    <i class="fa-light fa-graduation-cap"></i>
+                    <span>Student Directory</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Leave-Request.html" class="nav-link">
+                    <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                    <span>Leave Request</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Students Card Generator.html" class="nav-link">
+                    <i class="fa-light fa-id-card"></i>
+                    <span>Student Cards</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Staff Management</li>
+            <li class="nav-item">
+                <a href="Add new staff.html" class="nav-link">
+                    <i class="fa-regular fa-user-plus"></i>
+                    <span>Add New Staff</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Teachers & Staff Profiles.html" class="nav-link">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Staff Directory</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Employee Leave Request.html" class="nav-link">
+                    <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                    <span>Leave Request</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Staff-Salaries.html" class="nav-link">
+                    <i class="fa-regular fa-credit-card"></i>
+                    <span>Staff Salaries</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Employee Loan Request.html" class="nav-link">
+                    <i class="fa-light fa-arrow-right-arrow-left"></i>
+                    <span>Loan Requests</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+                </a>
+            </li>
+
+            <!-- 
+            =======================
+            Fee Management
+            ======================= -->
+            <li class="nav-heading heading-margin">Fee Management</li>
+            <li class="nav-item">
+                <a href="Student-Fee.html" class="nav-link">
+                    <i class="fa-light fa-sack-dollar"></i>
+                    <span>Student Fees</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Defaulter List.html" class="nav-link">
+                    <i class="fa-regular fa-user-minus"></i>
+                    <span>Defaulter List</span>
+                </a>
+            </li>
+            <!-- 
+            =========================
+            Mark Attendence
+            ========================== -->
+            <li class="nav-heading heading-margin">Mark Attendance</li>
+            <li class="nav-item">
+                <a href="Student-Attendence.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+                    <span>Student Attendance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Attendence-Report.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+                    <span>Attendance Report</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Staff-Attendence.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+
+                    <span>Staff Attendance</span>
+                </a>
+            </li>
+            <!-- 
+            ========================
+            Examination
+            ======================== -->
+            <li class="nav-heading heading-margin">Examination</li>
+            <li class="nav-item">
+                <a href="Exam-Management.html" class="nav-link">
+                    <i class="fa-light fa-file-lines"></i>
+                    <span>Exams Schedule</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Q-A Sheet.html" class="nav-link">
+                    <i class="fa-light fa-file-medical"></i>
+                    <span>Q&A Sheets</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Result.html" class="nav-link">
+                    <i class="fa-light fa-file-pen"></i>
+                    <span>Result</span>
+                </a>
+            </li>
+            <li class="nav-item nav-margin">
+                <a href="Send Notification.html" class="nav-link">
+                    <i class="fa-light fa-bell"></i>
+                    <span>Notifications</span>
+                </a>
+            </li>
+            <li class="nav-item nav-margin">
+                <a href="Circulars & Announcement.html" class="nav-link">
+                    <i class="bi bi-megaphone"></i>
+                    <span>Circulars & Announcement</span>
+                </a>
+            </li>
+            <li class="nav-item add-space nav-margin">
+                <a href="Inventory.html" class="nav-link">
+                    <i class="fa-light fa-file-signature"></i>
+                    <span>Inventory</span>
+                </a>
+            </li>
+            <hr>
+            <button class="logg">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Log out</span>
+            </button>
+        </ul>
+    </aside> <!-- sidebar ends -->
+
+    <!-- main -->
+    <main id="main">
+        <div class="container-fluid">
+
+            <!-- Heading and Search -->
+            <div class="row align-items-end heading-search-wrapper gy-2">
+                <!-- Left Side Text -->
+                <div class="col-12 col-md-6">
+                    <h4 class="text-success assig fw-bold m-0 text-start">Fee Setting</h4>
+                </div>
+
+                <!-- Right Side Buttons + Input -->
+                <div class="col-12 col-md-6">
+                    <div class="search-controls-container">
+
+                        <!-- Search -->
+                        <div class="flex-grow-1 d-flex align-items-stretch min-width-0">
+                            <div class="search-box position-relative w-100 d-flex align-items-center">
+                                <input type="text" id="tableSearch" class="form-control custom-search-input h-100"
+                                    placeholder="Search User">
+                                <i class="fas fa-search search-icon-black search-icon-position"></i>
+                            </div>
+                        </div>
+
+                        <!-- Add New -->
+                        <div class="flex-grow-1 d-flex align-items-stretch min-width-0">
+                            <button class="Acount_setting_btn w-100 d-flex align-items-center justify-content-center">
+
+                                <a href="#" class="my-anchor">
+                                    <span class="subject-style">Add New Fee</span>
+                                </a>
+
+                            </button>
+                        </div>
+
+
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="row p-3">
+                <div class="table-responsive rounded-4 bg-white border-none table-sec subject-assignment-table">
+                    <table class="table align-middle text-start custom-table" id="example">
+                        <thead class="align-middle text-start">
+                            <tr>
+                                <th class="text-heading">
+                                    <span id="masterCheckboxWrapper">
+                                        <input type="checkbox" id="masterCheckbox" />
+                                    </span>
+                                </th>
+                                <th class="text-heading">Date</th>
+                                <th class="text-heading">Class Name</th>
+                                <th class="text-heading">Category</th>
+                                <th class="text-heading">Section</th>
+                                <th class="text-heading">Basic-fee</th>
+                                <th class="text-heading">Description</th>
+                                <th class="text-heading text-center">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">14/07/2024</td>
+                                <td class="table-data">Pre-K</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">All Shawab</td>
+                                <td class="table-data">PKR 11,000</td>
+                                <td class="table-data">One-time charge for new students</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal1">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">02/08/2024</td>
+                                <td class="table-data">KG</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">Al Farabi</td>
+                                <td class="table-data">PKR 14,000</td>
+                                <td class="table-data">Covers the cost of classroom materials</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal2">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">15/08/2024</td>
+                                <td class="table-data">Grade 1</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">Al Ghazali</td>
+                                <td class="table-data">PKR 15,000</td>
+                                <td class="table-data">Lab and library fee included</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal3">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">20/08/2024</td>
+                                <td class="table-data">Grade 2</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">All Farooq</td>
+                                <td class="table-data">PKR 13,000</td>
+                                <td class="table-data">Supports advance science programs</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal4">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">25/08/2024</td>
+                                <td class="table-data">Grade 3</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">Bin Baqqi</td>
+                                <td class="table-data">PKR 15,500</td>
+                                <td class="table-data">Transportation and meal plan included</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal5">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">05/09/2024</td>
+                                <td class="table-data">Grade 4</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">Al Biruni</td>
+                                <td class="table-data">PKR 15,500</td>
+                                <td class="table-data">Covers the cost of classroom supplies</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal6">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">12/09/2024</td>
+                                <td class="table-data">Grade 5</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">Al Biruni</td>
+                                <td class="table-data">PKR 16,500</td>
+                                <td class="table-data">Includes sports and activity fees</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal7">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">28/11/2023</td>
+                                <td class="table-data">Grade 6</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">Bin Baqqi</td>
+                                <td class="table-data">PKR 16,000</td>
+                                <td class="table-data">Transportation and meal plan included</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal8">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">30/10/2023</td>
+                                <td class="table-data">Grade 7</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">Bin Makkarah</td>
+                                <td class="table-data">PKR 12,000</td>
+                                <td class="table-data">Supports advance science programs</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal9">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">01/09/2023</td>
+                                <td class="table-data">Grade 8</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">All Masari</td>
+                                <td class="table-data">PKR 16,400</td>
+                                <td class="table-data">Funds special programs and workshops</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal10">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                         
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">14/07/2024</td>
+                                <td class="table-data">Pre-K</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">All Shawab</td>
+                                <td class="table-data">PKR 11,000</td>
+                                <td class="table-data">One-time charge for new students</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal1">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">02/08/2024</td>
+                                <td class="table-data">KG</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">Al Farabi</td>
+                                <td class="table-data">PKR 14,000</td>
+                                <td class="table-data">Covers the cost of classroom materials</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal2">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">15/08/2024</td>
+                                <td class="table-data">Grade 1</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">Al Ghazali</td>
+                                <td class="table-data">PKR 15,000</td>
+                                <td class="table-data">Lab and library fee included</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal3">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">20/08/2024</td>
+                                <td class="table-data">Grade 2</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">All Farooq</td>
+                                <td class="table-data">PKR 13,000</td>
+                                <td class="table-data">Supports advance science programs</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal4">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">25/08/2024</td>
+                                <td class="table-data">Grade 3</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">Bin Baqqi</td>
+                                <td class="table-data">PKR 15,500</td>
+                                <td class="table-data">Transportation and meal plan included</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal5">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">05/09/2024</td>
+                                <td class="table-data">Grade 4</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">Al Biruni</td>
+                                <td class="table-data">PKR 15,500</td>
+                                <td class="table-data">Covers the cost of classroom supplies</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal6">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">12/09/2024</td>
+                                <td class="table-data">Grade 5</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">Al Biruni</td>
+                                <td class="table-data">PKR 16,500</td>
+                                <td class="table-data">Includes sports and activity fees</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal7">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">28/11/2023</td>
+                                <td class="table-data">Grade 6</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">Bin Baqqi</td>
+                                <td class="table-data">PKR 16,000</td>
+                                <td class="table-data">Transportation and meal plan included</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal8">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">30/10/2023</td>
+                                <td class="table-data">Grade 7</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">Bin Makkarah</td>
+                                <td class="table-data">PKR 12,000</td>
+                                <td class="table-data">Supports advance science programs</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal9">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="row-custom-padding">
+                                <td class="table-data"><input type="checkbox" /></td>
+                                <td class="table-data">01/09/2023</td>
+                                <td class="table-data">Grade 8</td>
+                                <td class="table-data">N/A</td>
+                                <td class="table-data">All Masari</td>
+                                <td class="table-data">PKR 16,400</td>
+                                <td class="table-data">Funds special programs and workshops</td>
+                                <td class="table-data text-center">
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#editModal10">
+                                        <i class="fa-light fa-pen-to-square text-primary"></i>
+                                    </a>
+                                    <a href="#" class="text-decoration-none fs icon-pading" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal1">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                         
+                        </tbody>
+
+
+
+                    </table>
+                </div>
+            </div>
+
+            <!-- Delete Confirmation Modals -->
+            <div class="modal fade" id="deleteModal1" tabindex="-1" aria-labelledby="deleteModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content text-center p-3">
+                        <h5 class="mt-3 proceed">Are you sure you want to proceed?</h5>
+                        <p class="proceed-info">This change cannot be undone and will be logged <br> for audit purposes.
+                        </p>
+                        <div class="d-flex justify-content-center gap-2 mt-3">
+                            <button type="button" class="left-btn" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="right-btn">Delete Fee</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row custom-flex">
+                <div class="col-md-6">
+                    <p class="branch-text enteries-css" id="paginationInfo">Showing 1 to 10 of 20 entries</p>
+                </div>
+                <div class="col-md-6">
+                    <!-- Pagination Markup -->
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-end" id="paginationList">
+                            <li class="page-item" id="prevBtn">
+                                <a class="page-link" href="#" aria-label="Previous">&lt;</a>
+                            </li>
+                            <li class="page-item active px-1" data-page="1">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item px-1" data-page="2">
+                                <a class="page-link" href="#">2</a>
+                            </li>
+                            <li class="page-item" id="nextBtn">
+                                <a class="page-link" href="#" aria-label="Next">&gt;</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="./js/graph.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous">
+            </script>
+    </main> <!-- main ends -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/script.js"></script>
+
+    <!-- 2. Add this script before </body> -->
+    <script>
+        $(document).ready(function () {
+            const rowsPerPage = 10;
+            let currentPage = 1;
+            let allRows = $('tbody tr');
+            let filteredRows = allRows;
+
+            // Display rows for the current page
+            function displayPage(page) {
+                const startIndex = (page - 1) * rowsPerPage;
+                const endIndex = startIndex + rowsPerPage;
+
+                // Hide all rows first
+                allRows.hide();
+
+                // Show only rows for current page
+                filteredRows.slice(startIndex, endIndex).show();
+
+                // Update pagination info
+                const totalFiltered = filteredRows.length;
+                const displayEnd = Math.min(endIndex, totalFiltered);
+                const displayStart = totalFiltered > 0 ? startIndex + 1 : 0;
+                $('#paginationInfo').text(`Showing ${displayStart} to ${displayEnd} of ${totalFiltered} entries`);
+
+                // Update active page button
+                $('#paginationList li[data-page]').removeClass('active');
+                $('#paginationList li[data-page="' + page + '"]').addClass('active');
+
+                // Update prev/next button states
+                if (page === 1) {
+                    $('#prevBtn').addClass('disabled');
+                } else {
+                    $('#prevBtn').removeClass('disabled');
+                }
+
+                const totalPages = Math.ceil(totalFiltered / rowsPerPage);
+                if (page === totalPages || totalPages === 0) {
+                    $('#nextBtn').addClass('disabled');
+                } else {
+                    $('#nextBtn').removeClass('disabled');
+                }
+
+                updateMasterCheckbox();
+            }
+
+            // Update master checkbox state based on row checkboxes
+            function updateMasterCheckbox() {
+                const $visibleCheckboxes = $('tbody tr:visible input[type="checkbox"]');
+                const checkedCount = $visibleCheckboxes.filter(':checked').length;
+                const totalCount = $visibleCheckboxes.length;
+                const $wrapper = $('#masterCheckboxWrapper');
+
+                if (checkedCount === 0) {
+                    $wrapper.html('<input type="checkbox" id="masterCheckbox" />');
+                } else if (checkedCount === totalCount && totalCount > 0) {
+                    $wrapper.html('<input type="checkbox" id="masterCheckbox" checked />');
+                } else if (checkedCount > 0) {
+                    $wrapper.html('<span class="green-checkbox"><span class="minus">−</span></span>');
+                }
+
+                $(document).off('change', '#masterCheckbox').on('change', '#masterCheckbox', function () {
+                    const checked = $(this).is(':checked');
+                    $('tbody tr:visible input[type="checkbox"]').prop('checked', checked);
+                    updateMasterCheckbox();
+                });
+            }
+
+            // Toggle Export button
+            function toggleExportBtn() {
+                const anyChecked = $('table input[type="checkbox"]:checked').length > 0;
+                $('#exportCsvContainer').toggleClass('d-none', !anyChecked);
+            }
+
+            // Search functionality
+            $('#tableSearch').on('keyup', function () {
+                const searchValue = $(this).val().toLowerCase();
+                filteredRows = allRows.filter(function () {
+                    return $(this).text().toLowerCase().indexOf(searchValue) > -1;
+                });
+                currentPage = 1;
+                displayPage(currentPage);
+            });
+
+            // Pagination click handlers
+            $(document).off('click', '#paginationList li[data-page] a').on('click', '#paginationList li[data-page] a', function (e) {
+                e.preventDefault();
+                const page = $(this).closest('li').data('page');
+                currentPage = page;
+                displayPage(currentPage);
+                window.scrollTo(0, 0);
+            });
+
+            // Previous button
+            $(document).off('click', '#prevBtn a').on('click', '#prevBtn a', function (e) {
+                e.preventDefault();
+                if (currentPage > 1) {
+                    currentPage--;
+                    displayPage(currentPage);
+                    window.scrollTo(0, 0);
+                }
+            });
+
+            // Next button
+            $(document).off('click', '#nextBtn a').on('click', '#nextBtn a', function (e) {
+                e.preventDefault();
+                const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    displayPage(currentPage);
+                    window.scrollTo(0, 0);
+                }
+            });
+
+            // Checkbox changes
+            $(document).on('change', 'tbody input[type="checkbox"]', function () {
+                updateMasterCheckbox();
+                toggleExportBtn();
+            });
+
+            // Initialize
+            displayPage(currentPage);
+        });
+    </script>
+
+    <style>
+        .green-checkbox {
+            background: #198754;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            border: none;
+            position: relative;
+            vertical-align: middle;
+        }
+
+        .green-checkbox .minus {
+            color: #fff;
+            font-size: 12px;
+            font-weight: bold;
+            line-height: 1;
+            position: absolute;
+            left: 3px;
+            top: 1px;
+        }
+    </style>
+
+</body>
+
+</html>

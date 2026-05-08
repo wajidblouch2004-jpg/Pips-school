@@ -1,0 +1,718 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIPS SCHOOL (Single Branch)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous">
+  <!-- FontAwesome -->
+   <script src="https://kit.fontawesome.com/8a4f8a69d2.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+     <link href="https://cdn.jsdelivr.net /npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/gh/Alishan551797/css-cdn-links@main/css/all.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- header -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="Dashboard.html" class="logo d-flex align-items-center">
+        <img src="assets/img/logo.png" alt="logo">
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div>
+    
+    <select class="pick-now">
+      <option value="">All Campuses</option>
+      <option value="">Lahore Campus</option>
+      <option value="">Faislabad Campus</option>
+    </select>
+
+  <nav class="header-nav ms-auto">
+  <ul class="d-flex align-items-center">
+    <li class="nav-item dropdown pe-3">
+      <!-- Toggle link -->
+      <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+        <i class="fa-regular fa-bell me-2"></i>
+        <img src="assets/img/User Avatar.png" alt="avatar" class="rounded-circle" style="width: 32px; height: 32px;">
+        <span class="d-none d-md-inline ps-2">Usama Aslam</span>
+        <i class="bi bi-chevron-down ps-1"></i>
+      </a>
+
+      <!-- Dropdown menu -->
+      <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+        <!-- Profile header in dropdown -->
+        <li class="dropdown-header text-center">
+          <img src="assets/img/User Avatar.png" alt="avatar" class="rounded-circle mb-2" style="width: 60px; height: 60px;">
+          <h6 class="mb-0">Usama Aslam</h6>
+        </li>
+        <li><hr class="dropdown-divider"></li>
+
+        <!-- Dropdown items -->
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-person"></i>
+            <span>My Profile</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-gear"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-question-circle"></i>
+            <span>Help</span>
+          </a>
+        </li>
+
+        <li><hr class="dropdown-divider"></li>
+
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+  </header> <!-- header ends -->
+
+  <!-- sidebar -->
+   <aside id="sidebar" class="sidebar">
+        <ul class="sidebar-nav" id="sidebar-nav">
+            <li class="nav-heading">Dashboard</li>
+            <li class="nav-item">
+                <a href="Dashboard.html" class="nav-link">
+                    <i class="bi bi-columns-gap"></i>
+                    <span>Overview</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Academic Management</li>
+            <li class="nav-item">
+                <a href="Class-and-section management.html" class="nav-link">
+                    <i class="fa-thin fa-chalkboard-user"></i>
+                    <span>Class & Section</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Assigned-Subjects.html" class="nav-link">
+                    <i class="fa-light fa-file-pen"></i>
+                    <span>Assign Subject</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Syllabus-Management.html" class="nav-link">
+                    <i class="fa-light fa-folder"></i>
+                    <span>Manage Syllabus</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Lesson-Plan.html" class="nav-link">
+                    <i class="fa-regular fa-book-circle-arrow-up"></i>
+                    <span>Lesson Plan</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Acadmic-Calander.html" class="nav-link">
+                    <i class="fa-light fa-calendar"></i>
+                    <span>Academic Calendar</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Student Management</li>
+            <li class="nav-item">
+                <a href="New Adimission.html" class="nav-link">
+                    <i class="fa-regular fa-user-plus"></i>
+                    <span>New Admission</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Inquiries-List.html" class="nav-link">
+                    <i class="fa-light fa-message"></i>
+                    <span>Visitor Inquiry</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Directory.html" class="nav-link">
+                    <i class="fa-light fa-graduation-cap"></i>
+                    <span>Student Directory</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Leave-Request.html" class="nav-link">
+                    <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                    <span>Leave Request</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Students Card Generator.html" class="nav-link">
+                    <i class="fa-light fa-id-card"></i>
+                    <span>Student Cards</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Staff Management</li>
+            <li class="nav-item">
+                <a href="Add new staff.html" class="nav-link">
+                    <i class="fa-regular fa-user-plus"></i>
+                    <span>Add New Staff</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Teachers & Staff Profiles.html" class="nav-link">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Staff Directory</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Employee Leave Request.html" class="nav-link">
+                    <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                    <span>Leave Request</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Staff-Salaries.html" class="nav-link">
+                    <i class="fa-regular fa-credit-card"></i>
+                    <span>Staff Salaries</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Employee Loan Request.html" class="nav-link">
+                    <i class="fa-light fa-arrow-right-arrow-left"></i>
+                    <span>Loan Requests</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+                </a>
+            </li>
+
+            <!-- 
+            =======================
+            Fee Management
+            ======================= -->
+            <li class="nav-heading heading-margin">Fee Management</li>
+            <li class="nav-item">
+                <a href="Student-Fee.html" class="nav-link">
+                    <i class="fa-light fa-sack-dollar"></i>
+                    <span>Student Fees</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Defaulter List.html" class="nav-link active">
+                    <i class="fa-regular fa-user-minus"></i>
+                    <span>Defaulter List</span>
+                </a>
+            </li>
+            <!-- 
+            =========================
+            Mark Attendence
+            ========================== -->
+         <li class="nav-heading heading-margin">Mark Attendance</li>
+            <li class="nav-item">
+                <a href="Student-Attendence.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+                    <span>Student Attendance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Attendence-Report.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+                    <span>Attendance Report</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Staff-Attendence.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+
+                    <span>Staff Attendance</span>
+                </a>
+            </li>
+            <!-- 
+            ========================
+            Examination
+            ======================== -->
+            <li class="nav-heading heading-margin">Examination</li>
+            <li class="nav-item">
+                <a href="Exam-Management.html" class="nav-link">
+                    <i class="fa-light fa-file-lines"></i>
+                    <span>Exams Schedule</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Q-A Sheet.html" class="nav-link">
+                    <i class="fa-light fa-file-medical"></i>
+                    <span>Q&A Sheets</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Result.html" class="nav-link">
+                    <i class="fa-light fa-file-pen"></i>
+                    <span>Result</span>
+                </a>
+            </li>
+            <li class="nav-item nav-margin">
+                <a href="Send Notification.html" class="nav-link">
+                    <i class="fa-light fa-bell"></i>
+                    <span>Notifications</span>
+                </a>
+            </li>
+             <li class="nav-item nav-margin">
+                <a href="Circulars & Announcement.html" class="nav-link">
+                    <i class="bi bi-megaphone"></i>
+                    <span>Circulars & Announcement</span>
+                </a>
+            </li>
+            <li class="nav-item add-space nav-margin">
+                <a href="Inventory.html" class="nav-link">
+                    <i class="fa-light fa-file-signature"></i>
+                    <span>Inventory</span>
+                </a>
+            </li>
+            <hr>
+            <button class="logg">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Log out</span>
+            </button>
+        </ul>
+    </aside> <!-- sidebar ends -->
+
+  <!-- main -->
+  <main id="main">
+   <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                    <div class="breadcrumb-wrapper">
+                        <!-- Breadcrumb -->
+                        <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                            <li class="breadcrumb-item"><a href=""  class="breadcrumb-page-link">Defaulter List</a></li>
+                        </ol>
+                      </nav>
+                    </div>
+                    <!-- Heading and Search -->
+                    <div class="container-fluid">
+                        <div class="row row-cols-12 row-cols">
+                            <h2 class="assig-padding assig">Class Detail</h2>
+                        </div>
+                        <div class="row bg-white row-cols-1 gy-2 rounded-3 row-cols-md-4 form-padding ">
+                            <div class="col">
+                                <label for="subjectDropdown" class="form-label lable-css ">Class ID</label>
+                                <input type="text" placeholder="Class ID"
+                                    class="form-input w-100 rounded-2 no-border-select-input">
+                            </div>
+                            <div class="col">
+                                <label for="classSelect" class="form-label lable-setting">Select Class</label>
+                                <select id="classSelect"
+                                    class="selectpicker option-color-1 form-select no-border-select-input no-border-select"
+                                    data-live-search="true" title="-- Select Class --">
+                                    <option value="nursery">--Select Class--</option>
+                                    <option value="prep">Prep</option>
+                                    <option value="class1">Class 1</option>
+                                    <option value="class2">Class 2</option>
+                                    <option value="class3">Class 3</option>
+                                    <option value="class4">Class 4</option>
+                                    <option value="class5">Class 5</option>
+                                    <option value="class6">Class 6</option>
+                                    <option value="class7">Class 7</option>
+                                    <option value="class8">Class 8</option>
+                                    <option value="class9">Class 9</option>
+                                    <option value="class10">Class 10</option>
+                                    <option value="class11">Class 11</option>
+                                    <option value="class12">Class 12</option>
+                                </select>
+                            </div>
+                            <div class="col"> <label for="subjectDropdown" class="form-label lable-css ">Class
+                                    Section</label>
+                                <select id="subjectDropdown"
+                                    class="selectpicker form-select option-color-1 no-border-select no-border-select"
+                                    data-live-search="true" title="-- Select Subject --">
+                                    <option value="math" class="option-color">--Class Section--</option>
+                                    <option value="eng">A</option>
+                                    <option value="sci">B</option>
+                                    <option value="hist">C</option>
+                                    <option value="geo">D</option>
+                                    <option value="bio">E</option>
+                                    <option value="chem">F</option>
+                                    <option value="phy">G</option>
+                                </select>
+                            </div>
+                            <div class="col"> <label for="subjectDropdown" class="form-label lable-css ">
+                                    Subject</label>
+                                <select id="subjectDropdown"
+                                    class="selectpicker option-color-1 form-select no-border-select"
+                                    data-live-search="true" title="-- Select Subject --">
+                                    <option value="math" class="option-color">--Select Subject--</option>
+                                    <option value="eng">English</option>
+                                    <option value="sci">Science</option>
+                                    <option value="hist">History</option>
+                                    <option value="geo">Geography</option>
+                                    <option value="bio">Biology</option>
+                                    <option value="chem">Chemistry</option>
+                                    <option value="phy">Physics</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="container-fluid padding-con">
+                    <div class="row assig  row-cols-md-12 mt-4">
+                        <h2 class=" assig">Defaulter List</h2>
+                    </div>
+                    <div class="row p-1">
+                        <div class="table-responsive rounded-4 bg-white border-none table-sec subject-assignment-table">
+                            <table class="table align-middle text-start custom-table" id="example">
+                                <thead class="align-middle text-start">
+                                    <tr class="row-custom-padding">
+                                        <th class="text-heading"><input type="checkbox" /></th>
+                                        <th class="text-heading">Student ID</th>
+                                        <th class="text-heading">Student Name</th>
+                                        <th class="text-heading">Father's Name</th>
+                                        <th class="text-heading">Phone Number</th>
+                                        <th class="text-heading">Class</th>
+                                        <th class="text-heading">Section</th>
+                                        <th class="text-heading text-center">Attendance(%)</th>
+                                        <th class="text-heading">Monthly Fee</th>
+                                        <th class="text-heading">Penalty</th>
+                                        <th class="text-heading">Advance Amount</th>
+                                        <th class="text-heading">Remaining Amount</th>
+                                        <th class="text-heading">Pending Fee</th>
+                                        <th class="text-heading text-center">Status</th>
+                                        <th class="text-heading">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="row-custom-padding">
+                                        <td class="table-data"><input type="checkbox" /></td>
+                                        <td class="table-data">PIPS-ST002</td>
+                                        <td class="table-data">Shawn Young</td>
+                                        <td class="table-data">Patricia Hales</td>
+                                        <td class="table-data">03117666421</td>
+                                        <td class="table-data">Grade 7</td>
+                                        <td class="table-data ">C Group</td>
+                                        <td class="table-data text-center">100%</td>
+                                        <td class="table-data">4,800</td>
+                                        <td class="table-data">PKR 1,000</td>
+                                        <td class="table-data text-center">PKR 4,000</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data"><button
+                                                class="btn btn-primary red give text-danger btn-sm">UN Paid</button>
+                                        </td>
+                                        <td class="table-data text-center">
+                                            <a href="" class="text-dark "><i
+                                                    class="fa-thin fa-arrow-down-to-line fs-4"></i></a>
+                                            <a href="" class="text-dark link-padding-2"><i
+                                                    class="fa-regular fa-ellipsis-stroke-vertical fs-4"></i></a>
+                                        </td>
+                                    </tr>
+                                         <tr class="row-custom-padding">
+                                        <td class="table-data"><input type="checkbox" /></td>
+                                        <td class="table-data">PIPS-ST002</td>
+                                        <td class="table-data">Shawn Young</td>
+                                        <td class="table-data">Patricia Hales</td>
+                                        <td class="table-data">03117666421</td>
+                                        <td class="table-data">Grade 7</td>
+                                        <td class="table-data ">C Group</td>
+                                        <td class="table-data text-center">100%</td>
+                                        <td class="table-data">4,800</td>
+                                        <td class="table-data">PKR 1,000</td>
+                                        <td class="table-data text-center">PKR 4,000</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data"><button
+                                                class="btn btn-primary red give text-danger btn-sm">UN Paid</button>
+                                        </td>
+                                        <td class="table-data text-center">
+                                            <a href="" class="text-dark "><i
+                                                    class="fa-thin fa-arrow-down-to-line fs-4"></i></a>
+                                            <a href="" class="text-dark link-padding-2"><i
+                                                    class="fa-regular fa-ellipsis-stroke-vertical fs-4"></i></a>
+                                        </td>
+                                    </tr>
+                                         <tr class="row-custom-padding">
+                                        <td class="table-data"><input type="checkbox" /></td>
+                                        <td class="table-data">PIPS-ST002</td>
+                                        <td class="table-data">Shawn Young</td>
+                                        <td class="table-data">Patricia Hales</td>
+                                        <td class="table-data">03117666421</td>
+                                        <td class="table-data">Grade 7</td>
+                                        <td class="table-data ">C Group</td>
+                                        <td class="table-data text-center">100%</td>
+                                        <td class="table-data">4,800</td>
+                                        <td class="table-data">PKR 1,000</td>
+                                        <td class="table-data text-center">PKR 4,000</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data"><button
+                                                class="btn btn-primary red give text-danger btn-sm">UN Paid</button>
+                                        </td>
+                                        <td class="table-data text-center">
+                                            <a href="" class="text-dark "><i
+                                                    class="fa-thin fa-arrow-down-to-line fs-4"></i></a>
+                                            <a href="" class="text-dark link-padding-2"><i
+                                                    class="fa-regular fa-ellipsis-stroke-vertical fs-4"></i></a>
+                                        </td>
+                                    </tr>
+                                         <tr class="row-custom-padding">
+                                        <td class="table-data"><input type="checkbox" /></td>
+                                        <td class="table-data">PIPS-ST002</td>
+                                        <td class="table-data">Shawn Young</td>
+                                        <td class="table-data">Patricia Hales</td>
+                                        <td class="table-data">03117666421</td>
+                                        <td class="table-data">Grade 7</td>
+                                        <td class="table-data ">C Group</td>
+                                        <td class="table-data text-center">100%</td>
+                                        <td class="table-data">4,800</td>
+                                        <td class="table-data">PKR 1,000</td>
+                                        <td class="table-data text-center">PKR 4,000</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data"><button
+                                                class="btn btn-primary red give text-danger btn-sm">UN Paid</button>
+                                        </td>
+                                        <td class="table-data text-center">
+                                            <a href="" class="text-dark "><i
+                                                    class="fa-thin fa-arrow-down-to-line fs-4"></i></a>
+                                            <a href="" class="text-dark link-padding-2"><i
+                                                    class="fa-regular fa-ellipsis-stroke-vertical fs-4"></i></a>
+                                        </td>
+                                    </tr>
+                                         <tr class="row-custom-padding">
+                                        <td class="table-data"><input type="checkbox" /></td>
+                                        <td class="table-data">PIPS-ST002</td>
+                                        <td class="table-data">Shawn Young</td>
+                                        <td class="table-data">Patricia Hales</td>
+                                        <td class="table-data">03117666421</td>
+                                        <td class="table-data">Grade 7</td>
+                                        <td class="table-data ">C Group</td>
+                                        <td class="table-data text-center">100%</td>
+                                        <td class="table-data">4,800</td>
+                                        <td class="table-data">PKR 1,000</td>
+                                        <td class="table-data text-center">PKR 4,000</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data"><button
+                                                class="btn btn-primary red give text-danger btn-sm">UN Paid</button>
+                                        </td>
+                                        <td class="table-data text-center">
+                                            <a href="" class="text-dark "><i
+                                                    class="fa-thin fa-arrow-down-to-line fs-4"></i></a>
+                                            <a href="" class="text-dark link-padding-2"><i
+                                                    class="fa-regular fa-ellipsis-stroke-vertical fs-4"></i></a>
+                                        </td>
+                                    </tr>
+                                         <tr class="row-custom-padding">
+                                        <td class="table-data"><input type="checkbox" /></td>
+                                        <td class="table-data">PIPS-ST002</td>
+                                        <td class="table-data">Shawn Young</td>
+                                        <td class="table-data">Patricia Hales</td>
+                                        <td class="table-data">03117666421</td>
+                                        <td class="table-data">Grade 7</td>
+                                        <td class="table-data ">C Group</td>
+                                        <td class="table-data text-center">100%</td>
+                                        <td class="table-data">4,800</td>
+                                        <td class="table-data">PKR 1,000</td>
+                                        <td class="table-data text-center">PKR 4,000</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data"><button
+                                                class="btn btn-primary red give text-danger btn-sm">UN Paid</button>
+                                        </td>
+                                        <td class="table-data text-center">
+                                            <a href="" class="text-dark "><i
+                                                    class="fa-thin fa-arrow-down-to-line fs-4"></i></a>
+                                            <a href="" class="text-dark link-padding-2"><i
+                                                    class="fa-regular fa-ellipsis-stroke-vertical fs-4"></i></a>
+                                        </td>
+                                    </tr>
+                                         <tr class="row-custom-padding">
+                                        <td class="table-data"><input type="checkbox" /></td>
+                                        <td class="table-data">PIPS-ST002</td>
+                                        <td class="table-data">Shawn Young</td>
+                                        <td class="table-data">Patricia Hales</td>
+                                        <td class="table-data">03117666421</td>
+                                        <td class="table-data">Grade 7</td>
+                                        <td class="table-data ">C Group</td>
+                                        <td class="table-data text-center">100%</td>
+                                        <td class="table-data">4,800</td>
+                                        <td class="table-data">PKR 1,000</td>
+                                        <td class="table-data text-center">PKR 4,000</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data"><button
+                                                class="btn btn-primary red give text-danger btn-sm">UN Paid</button>
+                                        </td>
+                                        <td class="table-data text-center">
+                                            <a href="" class="text-dark "><i
+                                                    class="fa-thin fa-arrow-down-to-line fs-4"></i></a>
+                                            <a href="" class="text-dark link-padding-2"><i
+                                                    class="fa-regular fa-ellipsis-stroke-vertical fs-4"></i></a>
+                                        </td>
+                                    </tr>
+                                         <tr class="row-custom-padding">
+                                        <td class="table-data"><input type="checkbox" /></td>
+                                        <td class="table-data">PIPS-ST002</td>
+                                        <td class="table-data">Shawn Young</td>
+                                        <td class="table-data">Patricia Hales</td>
+                                        <td class="table-data">03117666421</td>
+                                        <td class="table-data">Grade 7</td>
+                                        <td class="table-data ">C Group</td>
+                                        <td class="table-data text-center">100%</td>
+                                        <td class="table-data">4,800</td>
+                                        <td class="table-data">PKR 1,000</td>
+                                        <td class="table-data text-center">PKR 4,000</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data"><button
+                                                class="btn btn-primary red give text-danger btn-sm">UN Paid</button>
+                                        </td>
+                                        <td class="table-data text-center">
+                                            <a href="" class="text-dark "><i
+                                                    class="fa-thin fa-arrow-down-to-line fs-4"></i></a>
+                                            <a href="" class="text-dark link-padding-2"><i
+                                                    class="fa-regular fa-ellipsis-stroke-vertical fs-4"></i></a>
+                                        </td>
+                                    </tr>
+                                         <tr class="row-custom-padding">
+                                        <td class="table-data"><input type="checkbox" /></td>
+                                        <td class="table-data">PIPS-ST002</td>
+                                        <td class="table-data">Shawn Young</td>
+                                        <td class="table-data">Patricia Hales</td>
+                                        <td class="table-data">03117666421</td>
+                                        <td class="table-data">Grade 7</td>
+                                        <td class="table-data ">C Group</td>
+                                        <td class="table-data text-center">100%</td>
+                                        <td class="table-data">4,800</td>
+                                        <td class="table-data">PKR 1,000</td>
+                                        <td class="table-data text-center">PKR 4,000</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data"><button
+                                                class="btn btn-primary red give text-danger btn-sm">UN Paid</button>
+                                        </td>
+                                        <td class="table-data text-center">
+                                            <a href="" class="text-dark "><i
+                                                    class="fa-thin fa-arrow-down-to-line fs-4"></i></a>
+                                            <a href="" class="text-dark link-padding-2"><i
+                                                    class="fa-regular fa-ellipsis-stroke-vertical fs-4"></i></a>
+                                        </td>
+                                    </tr>
+                                         <tr class="row-custom-padding">
+                                        <td class="table-data"><input type="checkbox" /></td>
+                                        <td class="table-data">PIPS-ST002</td>
+                                        <td class="table-data">Shawn Young</td>
+                                        <td class="table-data">Patricia Hales</td>
+                                        <td class="table-data">03117666421</td>
+                                        <td class="table-data">Grade 7</td>
+                                        <td class="table-data ">C Group</td>
+                                        <td class="table-data text-center">100%</td>
+                                        <td class="table-data">4,800</td>
+                                        <td class="table-data">PKR 1,000</td>
+                                        <td class="table-data text-center">PKR 4,000</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data"><button
+                                                class="btn btn-primary red give text-danger btn-sm">UN Paid</button>
+                                        </td>
+                                        <td class="table-data text-center">
+                                            <a href="" class="text-dark "><i
+                                                    class="fa-thin fa-arrow-down-to-line fs-4"></i></a>
+                                            <a href="" class="text-dark link-padding-2"><i
+                                                    class="fa-regular fa-ellipsis-stroke-vertical fs-4"></i></a>
+                                        </td>
+                                    </tr>
+                                         <tr class="row-custom-padding">
+                                        <td class="table-data"><input type="checkbox" /></td>
+                                        <td class="table-data">PIPS-ST002</td>
+                                        <td class="table-data">Shawn Young</td>
+                                        <td class="table-data">Patricia Hales</td>
+                                        <td class="table-data">03117666421</td>
+                                        <td class="table-data">Grade 7</td>
+                                        <td class="table-data ">C Group</td>
+                                        <td class="table-data text-center">100%</td>
+                                        <td class="table-data">4,800</td>
+                                        <td class="table-data">PKR 1,000</td>
+                                        <td class="table-data text-center">PKR 4,000</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data text-center">PKR 6,800</td>
+                                        <td class="table-data"><button
+                                                class="btn btn-primary red give text-danger btn-sm">UN Paid</button>
+                                        </td>
+                                        <td class="table-data text-center">
+                                            <a href="" class="text-dark "><i
+                                                    class="fa-thin fa-arrow-down-to-line fs-4"></i></a>
+                                            <a href="" class="text-dark link-padding-2"><i
+                                                    class="fa-regular fa-ellipsis-stroke-vertical fs-4"></i></a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row custom-flex">
+                    <div class="col-md-6">
+                        <p class="branch-text enteries-css">Showing 13 to 13 of 13 entries</p>
+                    </div>
+                    <div class="col-md-6">
+                        <!-- Pagination Markup -->
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination justify-content-end ">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" aria-label="Previous">&lt;</a>
+                                </li>
+                                <li class="page-item active px-1"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item px-1"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item px-1"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item px-1"><a class="page-link" href="#">4</a></li>
+                                <li class="page-item px-1"><a class="page-link" href="#">5</a></li>
+                                <li class="page-item px-1 active">
+                                    <a class="page-link" href="#" aria-label="Next">&gt;</a>
+                                </li>
+                            </ul>
+                        </nav>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <script src="./js/graph.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous">
+      </script>
+  </main> <!-- main ends -->
+
+ <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+ <script src="assets/js/script.js"></script>
+</body>
+
+</html>
+
+
+

@@ -1,0 +1,1264 @@
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIPS SCHOOL (HEAD OFFICE)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
+  <!-- FontAwesome -->
+   <script src="https://kit.fontawesome.com/8a4f8a69d2.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+     <link href="https://cdn.jsdelivr.net/gh/Alishan551797/css-cdn-links@main/css/all.css" rel="stylesheet">
+        <!-- Calendar specific styles to match design -->
+        <style>
+            /* calendar container */
+            #component { padding: 1rem; }
+            #calendarGrid div { border-radius: 8px; }
+            /* default grid: desktop/tablet */
+            #calendarGrid { width: 100%; display:grid; grid-template-columns:repeat(7,1fr); gap:1rem }
+            #calendarGrid > div { background: #f8fafb; box-shadow: none; }
+            /* weekday header container (above the dates) */
+            #weekdayHeader{ display:grid; grid-template-columns:repeat(7,1fr); gap:1rem; margin-bottom:0.5rem }
+            #weekdayHeader > div{ text-align:center; font-weight:600; color:#6b7280; padding:0.25rem 0; background:transparent }
+            /* weekday header styling for legacy calendar cells removed - we now render it separately */
+            
+
+            .box-style { border-radius:10px; padding: 8px !important; min-height:72px; display:flex; flex-direction:column; justify-content:center; align-items:center }
+            .div-color-1 { background: #fef3f2; border:1px solid rgba(239,68,68,0.08); }
+            .div-color-2 { background: #fffbeb; border:1px solid rgba(245,158,11,0.08); }
+            .div-color-3 { background: #ecfdf5; border:1px solid rgba(16,185,129,0.08); }
+
+            .custom-date-text{ font-weight:600; margin-bottom:6px; }
+            /* task text: visible on larger screens, hidden on small screens via media queries */
+            .custom-task-text{ font-size:0.85rem; color:#6b7280; margin:0 }
+
+            /* small dot used for statuses */
+            .dot-sm{ width:10px; height:10px; border-radius:50%; display:inline-block; background:#d1d5db }
+            .dot-sm.active{ background:#10b981 }
+
+            /* grid responsiveness for larger screens */
+            @media (min-width: 992px){
+                #calendarGrid{ grid-template-columns: repeat(7, 1fr); }
+            }
+            @media (max-width: 991px){
+                #calendarGrid{ grid-template-columns: repeat(3, 1fr); }
+            }
+
+            /* Mobile: show weekday row above and compact 7-column grid for dates (phones 425px and below) */
+            @media (max-width: 425px) {
+                /* weekday header stays above the dates in a single row */
+                #weekdayHeader{ display:grid; grid-template-columns:repeat(7,1fr); gap:0.25rem; margin-bottom:0.25rem }
+                #weekdayHeader > div{ min-width:0; text-align:center; font-weight:600; color:#6b7280; padding:0.15rem 0 }
+
+                /* calendar shows a compact month grid with 7 columns */
+                #calendarGrid{ display:grid !important; grid-template-columns:repeat(7,1fr); gap:0.35rem; }
+                /* compact each day cell */
+                #calendarGrid > div{ padding:0.35rem; min-height:56px }
+                .box-style{ padding:0.35rem !important; min-height:52px; display:flex; flex-direction:column; justify-content:center; align-items:center }
+                .custom-date-text{ font-size:0.95rem; margin:0 }
+                /* hide the tasks text on mobile, keep only dot + day */
+                .custom-task-text{ display:none !important }
+                /* smaller dot */
+                .dot-sm{ width:8px; height:8px; margin-top:6px }
+
+                /* tighten controls */
+                .pagination .page-link{ padding:0.35rem 0.45rem }
+                .heading-search-wrapper .custom-search-btn, .search-box input{ padding:0.35rem 0.5rem }
+                .span-css{ font-size:0.9rem }
+            }
+
+            /* Very small phones */
+            @media (max-width: 360px){
+                #calendarGrid > div{ min-width:76px }
+                .custom-date-text{ font-size:0.95rem }
+                .box-style{ min-height:50px }
+            }
+
+            /* pagination buttons */
+            .pagination .page-link{ border-radius:8px; padding:0.35rem 0.6rem }
+            .page-link.bg-success{ background:#10b981; color:#fff }
+            .page-link.bg-white{ background:#fff; color:#111 }
+        </style>
+</head>
+<body>
+  <!-- header -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="Dashboard.html" class="logo d-flex align-items-center">
+        <img src="assets/img/logo.png" alt="logo">
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div>
+    <select class="pick-now">
+      <option value="">All Campuses</option>
+      <option value="">Lahore Campus</option>
+      <option value="">Faislabad Campus</option>
+    </select>
+  <nav class="header-nav ms-auto">
+  <ul class="d-flex align-items-center">
+    <li class="nav-item dropdown pe-3">
+      <!-- Toggle link -->
+      <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+        <i class="fa-regular fa-bell me-2"></i>
+        <img src="assets/img/User Avatar.png" alt="avatar" class="rounded-circle" style="width: 32px; height: 32px;">
+        <span class="d-none d-md-inline ps-2">Usama Aslam</span>
+        <i class="bi bi-chevron-down ps-1"></i>
+      </a>
+      <!-- Dropdown menu -->
+      <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+        <!-- Profile header in dropdown -->
+        <li class="dropdown-header text-center">
+          <img src="assets/img/User Avatar.png" alt="avatar" class="rounded-circle mb-2" style="width: 60px; height: 60px;">
+          <h6 class="mb-0">Usama Aslam</h6>
+        </li>
+        <li><hr class="dropdown-divider"></li>
+        <!-- Dropdown items -->
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-person"></i>
+            <span>My Profile</span>
+          </a>
+        </li>
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-gear"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-question-circle"></i>
+            <span>Help</span>
+          </a>
+        </li>
+        <li><hr class="dropdown-divider"></li>
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </header> 
+  <!-- header ends -->
+
+  <!-- sidebar -->
+ <aside id="sidebar" class="sidebar">
+        <ul class="sidebar-nav" id="sidebar-nav">
+            <li class="nav-heading">Dashboard</li>
+            <li class="nav-item">
+                <a href="Dashboard.html" class="nav-link">
+                    <i class="bi bi-columns-gap"></i>
+                    <span>Overview</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Academic Management</li>
+            <li class="nav-item">
+                <a href="Class-and-section management.html" class="nav-link">
+                    <i class="fa-thin fa-chalkboard-user"></i>
+                    <span>Class & Section</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Assigned-Subjects.html" class="nav-link">
+                    <i class="fa-light fa-file-pen"></i>
+                    <span>Assign Subject</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Syllabus-Management.html" class="nav-link">
+                    <i class="fa-light fa-folder"></i>
+                    <span>Manage Syllabus</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Lesson-Plan.html" class="nav-link">
+                    <i class="fa-regular fa-book-circle-arrow-up"></i>
+                    <span>Lesson Plan</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Acadmic-Calander.html" class="nav-link active">
+                    <i class="fa-light fa-calendar"></i>
+                    <span>Academic Calendar</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Student Management</li>
+            <li class="nav-item">
+                <a href="New Adimission.html" class="nav-link">
+                    <i class="fa-regular fa-user-plus"></i>
+                    <span>New Admission</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Inquiries-List.html" class="nav-link">
+                    <i class="fa-light fa-message"></i>
+                    <span>Visitor Inquiry</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Directory.html" class="nav-link">
+                    <i class="fa-light fa-graduation-cap"></i>
+                    <span>Student Directory</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Leave-Request.html" class="nav-link">
+                    <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                    <span>Leave Request</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Students Card Generator.html" class="nav-link">
+                    <i class="fa-light fa-id-card"></i>
+                    <span>Student Cards</span>
+                </a>
+            </li>
+            <li class="nav-heading heading-margin">Staff Management</li>
+            <li class="nav-item">
+                <a href="Add new staff.html" class="nav-link">
+                    <i class="fa-regular fa-user-plus"></i>
+                    <span>Add New Staff</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Teachers & Staff Profiles.html" class="nav-link">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Staff Directory</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Employee Leave Request.html" class="nav-link">
+                    <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                    <span>Leave Request</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Staff-Salaries.html" class="nav-link">
+                    <i class="fa-regular fa-credit-card"></i>
+                    <span>Staff Salaries</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Employee Loan Request.html" class="nav-link">
+                    <i class="fa-light fa-arrow-right-arrow-left"></i>
+                    <span>Loan Requests</span>
+                    <div class="p-icon">
+                        <p class="text-white p-icon-color fw-semibold font-family-Manrope">
+                            10
+                        </p>
+                    </div>
+                </a>
+            </li>
+            <!--
+            =======================
+            Fee Management
+            ======================= -->
+            <li class="nav-heading heading-margin">Fee Management</li>
+            <li class="nav-item">
+                <a href="Student-Fee.html" class="nav-link">
+                    <i class="fa-light fa-sack-dollar"></i>
+                    <span>Student Fees</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Defaulter List.html" class="nav-link">
+                    <i class="fa-regular fa-user-minus"></i>
+                    <span>Defaulter List</span>
+                </a>
+            </li>
+            <!--
+            =========================
+            Mark Attendence
+            ========================== -->
+         <li class="nav-heading heading-margin">Mark Attendance</li>
+            <li class="nav-item">
+                <a href="Student-Attendence.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+                    <span>Student Attendance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Student-Attendence-Report.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+                    <span>Attendance Report</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Staff-Attendence.html" class="nav-link">
+                    <i class="fa-light fa-user-check"></i>
+                    <span>Staff Attendance</span>
+                </a>
+            </li>
+            <!--
+            ========================
+            Examination
+            ======================== -->
+            <li class="nav-heading heading-margin">Examination</li>
+            <li class="nav-item">
+                <a href="Exam-Management.html" class="nav-link">
+                    <i class="fa-light fa-file-lines"></i>
+                    <span>Exams Schedule</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Q-A Sheet.html" class="nav-link">
+                    <i class="fa-light fa-file-medical"></i>
+                    <span>Q&A Sheets</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Result.html" class="nav-link">
+                    <i class="fa-light fa-file-pen"></i>
+                    <span>Result</span>
+                </a>
+            </li>
+            <li class="nav-item nav-margin">
+                <a href="Send Notification.html" class="nav-link">
+                    <i class="fa-light fa-bell"></i>
+                    <span>Notifications</span>
+                </a>
+            </li>
+             <li class="nav-item nav-margin">
+                <a href="Circulars & Announcement.html" class="nav-link">
+                    <i class="bi bi-megaphone"></i>
+                    <span>Circulars & Announcement</span>
+                </a>
+            </li>
+            <li class="nav-item add-space nav-margin">
+                <a href="Inventory.html" class="nav-link">
+                    <i class="fa-light fa-file-signature"></i>
+                    <span>Inventory</span>
+                </a>
+            </li>
+            <hr>
+            <button class="logg">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Log out</span>
+            </button>
+        </ul>
+    </aside>
+  
+  <!-- sidebar ends -->
+
+  <!-- main -->
+  <main id="main">
+     <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12 main-container">
+                <div class="custom-padding-wrapper">
+                    <div class="breadcrumb-wrapper">
+                        <!-- Breadcrumb -->
+                        <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                            <li class="breadcrumb-item"><a href=""  class="breadcrumb-page-link">Academic Calendar</a></li>
+                        </ol>
+                      </nav>
+                    </div>
+                    <!-- Heading and Search -->
+                    <div class="row align-items-end heading-search-wrapper">
+                        <div class="col-12 col-md-6">
+                            <h4 class=" assig fw-bold custom-zero-margin">Academic Calendar</h4>
+                        </div>
+                            <div class="col-12 col-md-6">
+                            <div class="d-flex flex-column flex-md-row justify-content-end gap-2 align-items-stretch">
+                                <div class="search-box position-relative"><input type="text" id="tableSearch"
+                                        class="form-control border-non custom-search-input"
+                                        placeholder="Search Class"><i class="fas fa-search search-icon-black"></i></div>
+                                <a href="">
+                                    <button class="btn btn-success custom-search-btn">
+                                    <i class="fas fa-plus"></i>
+                                    <span class="subject-style">Upload New</span>
+                                </button>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                </div>
+                <div class="container-fluid p-0">
+                    <div class="row">
+                        <h5 class="new-css">Select Month</h5>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-lg-9">
+                            <div class="container mb-3">
+
+                                <div class="row bg-white rounded-3">
+                                    <div class="col-md-12 d-flex justify-content-center">
+                                        <nav aria-label="Page navigation">
+                                            <ul class="pagination justify-content-end">
+                                                <li class="page-item">
+                                                    <a id="monthPrev" class="page-link bg-success text-white" href="#" aria-label="Previous">&lt;</a>
+                                                </li>
+                                                <li class="page-item spacing-x active">
+                                                    <a id="currentMonth" class="page-link bg-white text-dark" href="#">June 2025</a>
+                                                </li>
+                                                <li class="page-item spacing-x active">
+                                                    <a id="monthNext" class="page-link bg-success" href="#" aria-label="Next">&gt;</a>
+                                                </li>
+                                            </ul>
+                                        </nav>
+                                    </div>
+
+                              
+
+                                    <!-- <div
+                                        class="col-md-12  col-12 button-spacing d-flex justify-content-center">
+                                        <button type="button" class="btn custom-btn">Sunday</button>
+                                        <button type="button" class="btn custom-btn">Monday</button>
+                                        <button type="button" class="btn custom-btn">Tuesday</button>
+                                        <button type="button" class="btn custom-btn">Wednesday</button>
+                                        <button type="button" class="btn custom-btn">Thursday</button>
+                                        <button type="button" class="btn custom-btn">Friday</button>
+                                        <button type="button" class="btn custom-btn">Saturday</button>
+                                    </div> -->
+                                </div>
+
+                            </div>
+                            <div id="component" class="container-fluid  fluid-padding">
+                                <div class="pb-5 bg-white g-3 rounded-4  row justify-content-center">
+                                    <div class="row row-cols-1 row-cols-md-3 row-cols-xl-6 g-3">
+                                        <div class="col">
+                                            <div class="h-100 box-style div-color-1 text-center">
+                                                <p
+                                                    class="text-black text-opacity-75 fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    31 May</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        12 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style bg-danger bg-opacity-10 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    1 June</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        12 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style div-color-2 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    2</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-warning d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        5 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style bg-danger bg-opacity-10 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    3</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        1 Task</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style  border div-color-2 border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    4</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-warning d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        9 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style div-color-1 border border-success border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    6</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-success d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        5 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row row-cols-1 row-cols-md-3 row-cols-xl-6 g-3">
+                                        <div class="col">
+                                            <div class="h-100 box-style div-color-1 text-center">
+                                                <p
+                                                    class="text-black text-opacity-75 fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    31 May</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        12 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style bg-danger bg-opacity-10 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    1 June</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        12 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style div-color-2 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    2</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-warning d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        5 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style bg-danger bg-opacity-10 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    3</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        1 Task</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style  border div-color-2 border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    4</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-warning d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        9 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style div-color-1 border border-success border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    6</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-success d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        5 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row row-cols-1 row-cols-md-3 row-cols-xl-6 g-3">
+                                        <div class="col">
+                                            <div class="h-100 box-style div-color-1 text-center">
+                                                <p
+                                                    class="text-black text-opacity-75 fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    31 May</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        12 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style bg-danger bg-opacity-10 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    1 June</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        12 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style div-color-2 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    2</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-warning d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        5 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style bg-danger bg-opacity-10 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    3</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        1 Task</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style  border div-color-2 border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    4</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-warning d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        9 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style div-color-1 border border-success border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    6</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-success d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        5 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row row-cols-1 row-cols-md-3 row-cols-xl-6 g-3">
+                                        <div class="col">
+                                            <div class="h-100 box-style div-color-1 text-center">
+                                                <p
+                                                    class="text-black text-opacity-75 fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    31 May</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        12 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style bg-danger bg-opacity-10 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    1 June</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        12 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style div-color-2 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    2</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-warning d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        5 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style bg-danger bg-opacity-10 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    3</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        1 Task</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style  border div-color-2 border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    4</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-warning d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        9 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style div-color-1 border border-success border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    6</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-success d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        5 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row row-cols-1 row-cols-md-3 row-cols-xl-6 g-3">
+                                        <div class="col">
+                                            <div class="h-100 box-style div-color-1 text-center">
+                                                <p
+                                                    class="text-black text-opacity-75 fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    31 May</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        12 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style bg-danger bg-opacity-10 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    1 June</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        12 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style div-color-2 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    2</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-warning d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        5 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style bg-danger bg-opacity-10 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    3</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        1 Task</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style  border div-color-2 border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    4</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-warning d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        9 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style div-color-1 border border-success border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    6</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-success d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        5 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row row-cols-1 row-cols-md-3 row-cols-xl-6 g-3">
+                                        <div class="col">
+                                            <div class="h-100 box-style div-color-1 text-center">
+                                                <p
+                                                    class="text-black text-opacity-75 fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    31 May</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        12 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style bg-danger bg-opacity-10 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    1 June</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        12 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style div-color-2 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    2</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-warning d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        5 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style bg-danger bg-opacity-10 border border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    3</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-danger d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        1 Task</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style  border div-color-2 border-danger border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    4</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-warning d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        9 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <div
+                                                class="h-100 box-style div-color-1 border border-success border-opacity-10 text-center">
+                                                <p
+                                                    class="text-black fs-6 fw-normal font-family-Merriweather Sans custom-date-text">
+                                                    6</p>
+                                                <div class="d-flex align-items-center justify-content-center">
+                                                    <div
+                                                        class="rounded-circle bg-success d-inline-block dot-sm custom-dot-spacing">
+                                                    </div>
+                                                    <p
+                                                        class="text-black text-opacity-50 fs-6 fw-normal font-family-Merriweather Sans custom-task-text">
+                                                        5 Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+                        <!-- Right side bar -->
+                        <div class="col-md-12 col-lg-3 rounded-3 bg-whitecustom-card">
+                            <div class="container bg-white rounded-4 castom">
+                                <div class="row bg-white">
+                                    <div class="col-md-12 col-12">
+                                        <h5 class="new-css">Select Month</h5>
+                                    </div>
+                                    <div class="col-12 custom-bottom-padding">
+                                        <span class="span-css">June 15, 2025 - Friday</span>
+                                    </div>
+                                    <hr>
+                                </div>
+
+                                <div class="row cards-pading custom-vertical-gap">
+                                    <div class="col-12 rounded-3 div-bg-1 custom-inner-padding">
+                                        <h5 class="common-css">Task 1</h5>
+                                        <p class="common-para">Task Description - Here detail for any task show here</p>
+                                    </div>
+
+                                    <div class="col-12 rounded-3 div-bg-2 custom-inner-padding">
+                                        <h5 class="common-css">Task 2</h5>
+                                        <p class="common-para">Task Description - Here detail for any task show here</p>
+                                        <div class="d-flex justify-content-between">
+                                            <div><a href="" class="text-success no">download.pdf</a></div>
+                                            <div><a href="">
+                                                <img src="./assets/img/download.svg"></a></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 rounded-3 div-bg-3 custom-inner-padding">
+                                        <h5 class="common-css">Task 3</h5>
+                                        <p class="common-para">Task Description - Here detail for any task show here</p>
+                                        <div class="d-flex justify-content-between">
+                                            <div><a href="" class="text-success no">download.pdf</a></div>
+                                            <div><a href=""><img src="./assets/img/download2.svg"></a></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row padding-bottom">
+                                    <div class="custom-border-top mb-2"></div>
+                                    <div class="col-12">
+                                        <span>
+                                            <div class="rounded-circle bg-warning d-inline-block me-2 dot-sm"></div>
+                                        </span>
+                                        <span class="space">pending</span>
+                                    </div>
+                                    <div class="col-12">
+                                        <span>
+                                            <div class="rounded-circle bg-success d-inline-block me-2 dot-sm"></div>
+                                        </span>
+                                        <span class="space">Active</span>
+                                    </div>
+                                    <div class="col-12">
+                                        <span>
+                                            <div class="rounded-circle bg-danger d-inline-block me-2 dot-sm"></div>
+                                        </span>
+                                        <span class="space">expire</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+
+        </div>
+
+    </div>
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./js/graph.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+  </main> <!-- main ends -->
+
+ <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/script.js"></script>
+
+<!-- Inline script to change displayed month when prev/next clicked -->
+<script>
+    (function(){
+        const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+        const weekdayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+        function parseMonthLabel(text){
+            const parts = text.trim().split(' ');
+            const month = parts[0];
+            const year = parts.length>1 ? parseInt(parts[1],10) : (new Date()).getFullYear();
+            const monthIndex = monthNames.indexOf(month);
+            return {monthIndex: monthIndex>=0?monthIndex:0, year: isNaN(year)?(new Date()).getFullYear():year};
+        }
+
+        function formatLabel(monthIndex, year){
+            return monthNames[monthIndex] + ' ' + year;
+        }
+
+        function daysInMonth(year, month){
+            return new Date(year, month+1, 0).getDate();
+        }
+
+        function renderCalendar(year, month){
+            const comp = document.getElementById('component');
+            if(!comp) return;
+
+            const firstDay = new Date(year, month, 1).getDay(); // 0=Sun
+            const totalDays = daysInMonth(year, month);
+
+            let html = '';
+            html += '<div class="pb-5 bg-white g-3 rounded-4 row justify-content-center">';
+            // Weekday header (separate container so it can be shown above the dates)
+            html += '<div id="weekdayHeader" style="display:grid;grid-template-columns:repeat(7,1fr);gap:1rem">';
+            for(let w=0; w<7; w++){
+                const short = weekdayNames[w].substring(0,3);
+                html += `<div style="text-align:center;font-weight:600;padding:0.25rem 0">${short}</div>`;
+            }
+            html += '</div>';
+
+            html += '<div id="calendarGrid">';
+
+            // Empty cells for previous month
+            for(let i=0;i<firstDay;i++){
+                html += '<div class="h-100 box-style text-center" style="opacity:0.35;padding:1rem">&nbsp;</div>';
+            }
+
+            // Day cells
+            for(let d=1; d<=totalDays; d++){
+                const colorClass = (d % 3 === 0) ? 'div-color-1' : ((d % 3 === 1) ? 'div-color-2' : 'div-color-3');
+                // simple tasks count placeholder (random small number for demo)
+                const tasks = Math.floor(Math.random()*6);
+                // render only date + dot (no task text) per user request
+                html += `<div class="h-100 box-style text-center ${colorClass}" style="padding:1rem">`;
+                html += `<p class="text-black fs-6 fw-normal custom-date-text mb-1">${d}</p>`;
+                // render a small dot and the task text (task text hidden on small screens via CSS)
+                html += '<div class="d-flex align-items-center justify-content-center">';
+                if(tasks>0){
+                    html += `<div class="dot-sm active me-2" aria-hidden="true"></div>`;
+                } else {
+                    html += `<div class="dot-sm me-2" aria-hidden="true"></div>`;
+                }
+                html += `<p class="text-black text-opacity-50 fs-6 mb-0 custom-task-text">${tasks} Tasks</p>`;
+                html += '</div>';
+                html += '</div>';
+            }
+
+            html += '</div></div>';
+
+            comp.innerHTML = html;
+
+            // update right sidebar date to 1st of the month
+            const sidebarDate = document.querySelector('.span-css');
+            if(sidebarDate){
+                const dt = new Date(year, month, 1);
+                sidebarDate.textContent = `${monthNames[month]} ${dt.getDate()}, ${year} - ${weekdayNames[dt.getDay()]}`;
+            }
+        }
+
+        const prev = document.getElementById('monthPrev');
+        const next = document.getElementById('monthNext');
+        const label = document.getElementById('currentMonth');
+
+        if(!label) return;
+
+        function updateAndRender(mIdx, y){
+            label.textContent = formatLabel(mIdx, y);
+            renderCalendar(y, mIdx);
+        }
+
+        prev && prev.addEventListener('click', function(e){
+            e.preventDefault();
+            const {monthIndex, year} = parseMonthLabel(label.textContent);
+            let m = monthIndex - 1;
+            let y = year;
+            if (m < 0){ m = 11; y = year - 1; }
+            updateAndRender(m, y);
+        });
+
+        next && next.addEventListener('click', function(e){
+            e.preventDefault();
+            const {monthIndex, year} = parseMonthLabel(label.textContent);
+            let m = monthIndex + 1;
+            let y = year;
+            if (m > 11){ m = 0; y = year + 1; }
+            updateAndRender(m, y);
+        });
+
+        // initial render from label
+        (function init(){
+            const {monthIndex, year} = parseMonthLabel(label.textContent);
+            renderCalendar(year, monthIndex);
+        })();
+
+    })();
+</script>
+
+</body>
+
+</html>
